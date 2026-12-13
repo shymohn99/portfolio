@@ -495,15 +495,15 @@
     .feature {
       display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.25fr);
       grid-template-areas: "title preview" "story preview"; column-gap: clamp(42px,5.6vw,120px);
-      grid-template-rows: 1fr auto; align-items: center;
+      grid-template-rows: 1fr 1fr; align-items: center;
       border-top: 1px solid var(--line); padding-block: clamp(28px,3.25vw,64px);
     }
     .feature-title { grid-area: title; align-self: end; }
     .role { font-size: clamp(12px, .97vw, 16px); line-height: 1.5; font-weight: 620; color: var(--accent); letter-spacing: .04em; }
     .feature h3 { font-size: clamp(42px,4.45vw,87px); line-height: 1.1; letter-spacing: -.058em; font-weight: 560; margin: 14px 0 .42em; }
     .feature h3 span { color: var(--accent); }
-    .feature-title p { font-size: clamp(18px,1.47vw,27px); line-height: 1.7; font-weight: 580; text-wrap: pretty; word-break: auto-phrase; }
-    .feature-body { grid-area: story; align-self: start; padding: 12px 0 clamp(4px,2vw,52px); }
+    .feature-title p { font-size: clamp(18px,1.47vw,27px); line-height: 1.7; font-weight: 580; text-wrap: balance; word-break: auto-phrase; }
+    .feature-body { grid-area: story; align-self: start; padding-top: 12px; }
     .feature-body p,.process-grid p,.community-link .caption p {
       font-size: clamp(14px,1.12vw,19px); line-height: 1.98; color: var(--body); text-wrap: pretty; word-break: auto-phrase;
     }
@@ -539,6 +539,7 @@
     .times { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 0 clamp(14px,1.65vw,28px) 18px; gap: 6px; }
     .times button { min-height: 43px; border-radius: 6px; border: 1px solid #38445a; color: #dee7ff; font-size: clamp(13px,1vw,16px); font-weight: 580; }
     .times button[aria-pressed="true"] { color: #b3d2ff; background: #192e51; border-color: #81b0ff; }
+    .rerun:disabled { color: #7886a2; cursor: default; }
     .experiment :focus-visible { outline-color: white; }
     .process { border-block: 1px solid var(--line); }
     .process summary { list-style: none; min-height: 74px; padding: 16px 0; cursor: pointer; font-weight: 610; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -570,6 +571,12 @@
       #copy-email:hover { background: var(--highlight); color: var(--accent); }
       .community-link:hover .poster svg { transform: scale(1.035); }
     }
+    @media (min-width: 901px) and (max-height: 880px) {
+      #works { padding-top: 28px; }
+      #works h2 { font-size: clamp(43px, 4vw, 60px); margin-bottom: 20px; }
+      .feature { padding-block: 26px; }
+      .experiment-field svg { max-height: clamp(210px, 100svh - 427px, 450px); }
+    }
     @media (min-width: 1081px) and (max-height: 725px) {
       .stage { padding-block: 104px 103px; }
       .lead { margin-top: 20px; }
@@ -581,7 +588,7 @@
       .community-link .caption { grid-column: 2; }
     }
     @media (max-width: 900px), (max-width: 1080px) and (orientation: portrait) {
-      .feature { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "preview" "story"; gap: 21px; }
+      .feature { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "preview" "story"; grid-template-rows: auto auto auto; gap: 21px; }
       .feature-body { padding: 0; }
       .feature-title p { max-width: 34em; }
       .experiment { width: 100%; }
@@ -603,6 +610,7 @@
       .lead,:root:lang(en) .lead { margin-top: 0; text-wrap: pretty; line-height: 1.75; font-size: clamp(13px, 3.45vw, 18px); }
       .lead p:first-child { font-size: 1.08em; }
       .hero-links { margin-top: 19px; }
+      .hero-links .text-link:lang(en) { font-size: 14px; }
       .baseline { margin-top: 6px; }
       .baseline .quick { gap: 1px; font-size: 18px; }
       .baseline .quick a { width: 36px; }
@@ -611,6 +619,9 @@
       .community-link .go { grid-column: 3; }
       .process summary { min-height: 64px; font-size: 15px; }
       .chapter h2 { margin-bottom: .75em; }
+      #works { padding-top: 25px; }
+      .lead p + p { text-wrap: balance; word-break: normal; }
+      .lead p:first-child { letter-spacing: -.015em; word-break: normal; text-wrap: balance; }
       .toolbar h2 { margin-bottom: 0; }
       .chapter h2 span { display: inline; }
       .chapter .toolbar { gap: 9px; }
@@ -619,7 +630,10 @@
       .email-row a { font-size: min(4.85vw, 32px); }
     }
     @media (max-width:600px) {
-      .feature { padding-top: 22px; gap: 16px; }
+      .feature { padding-top: 19px; gap: 14px; }
+      .feature-body p { word-break: normal; line-break: strict; }
+      .experiment-field { padding-block: 4px; }
+      .lead p + p:lang(ja) { font-size: clamp(12px,3.23vw,16px); }
       .feature h3 { margin: 9px 0 12px; font-size: clamp(37px,10vw,50px); }
       .feature-title p { font-size: 17px; line-height: 1.65; }
       .feature-body p { font-size: 14px; line-height: 1.9; }
@@ -656,7 +670,11 @@
       .art-controls output { letter-spacing: 0; font-size: 10px; }
       .filters { font-size: 12px; gap: 0 .65em; }
       .times button { font-size: 11px; }
-      .times button:lang(en) { word-spacing: -1px; }
+      .times button:lang(en) { word-spacing: -1px; letter-spacing: -.04em; font-size: 10.8px; }
+      .email-row a { font-size: 4.65vw; }
+      .art { width: min(98vw,42svh); }
+      .stage { gap: 10px; padding-top: calc(var(--header) + 12px); }
+      .lead:lang(en) { font-size: 13px; }
       .chapter .toolbar h2 { font-size: 32px; }
       .primary-link { padding-inline: .88em; }
       .sample-reading { padding-inline: 10px; }
@@ -865,12 +883,12 @@
           </div>
           <div class="cover-copy">
             <div class="lead">
-              <p data-en="I’m a high school student building interactive tools to explore nuclear physics.">原子核の変化を、コードで可視化する高校生です。</p>
+              <p data-en="I’m a high school student building interactive physics experiments.">原子核の変化をコードで描く高校生です。</p>
               <p data-en="INSO 2026 gold medalist · 8th worldwide">国際原子力科学オリンピック2026　金メダル・世界8位</p>
             </div>
             <div class="hero-links">
               <a href="#works" class="primary-link"><span data-en="View my work">代表作を見る</span><svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
-              <a href="#achievements" class="text-link"><span data-en="Awards &amp; research">受賞・研究</span><svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+              <a href="#achievements" class="text-link"><span data-en="Awards">受賞・研究</span><svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
             </div>
           </div>
         </div>
@@ -901,7 +919,7 @@
         <div class="feature-title">
           <span class="role" data-en="Interactive science · Design &amp; development">科学シミュレーション　／　設計・実装</span>
           <h3 id="feature-title">Phenomena<span>.</span></h3>
-          <p data-en="After one half-life, will exactly 64 of 128 nuclei remain?">原子核が128個あったら、半減期が過ぎたとき、必ず64個残る？</p>
+          <p data-en="After one half-life, will exactly 64 of 128 nuclei remain?">半減期が過ぎたら、128個の原子核のうち必ず64個が残る？</p>
         </div>
         <figure class="experiment" aria-labelledby="sample-title">
           <figcaption>
@@ -1068,18 +1086,18 @@
             <div><i></i><span data-en="Remaining">残った原子核</span><b id="actual">67</b><small>/ 128</small></div>
             <div><span data-en="Expected">理論値</span><b id="expected">64</b></div>
           </div>
-          <div class="times" role="group" aria-label="経過した半減期の回数" data-en-label="Elapsed half-lives" hidden>
+          <div class="times" role="group" aria-label="経過時間" data-en-label="Elapsed time" hidden>
             <button type="button" aria-pressed="false" data-en="Start">開始時</button>
-            <button type="button" aria-pressed="true" data-en="1 half-life">1半減期</button>
-            <button type="button" aria-pressed="false" data-en="2 half-lives">2半減期</button>
-            <button type="button" aria-pressed="false" data-en="3 half-lives">3半減期</button>
+            <button type="button" aria-pressed="true" data-en="8.02 days">8.02日後</button>
+            <button type="button" aria-pressed="false" data-en="16.04 days">16.04日後</button>
+            <button type="button" aria-pressed="false" data-en="24.06 days">24.06日後</button>
           </div>
           <output id="trial-result" class="sr-only" aria-live="polite"></output>
         </figure>
         <div class="feature-body">
-          <p data-en="I built four browser experiments to explore questions like this. Try another run. The prediction stays the same, but the number of nuclei left can change.">そんな疑問を自分で確かめられるよう、ブラウザで動く4つの実験を作りました。「再試行」を押すと、理論値は同じでも、残る数が変わることがわかります。</p>
+          <p data-en="I built four browser experiments about nuclei and radiation. Try a new trial and compare the count with the prediction.">原子核と放射線について、ブラウザで試せる4つの実験を作りました。「再試行」を押して、残った数と理論値を比べてみてください。</p>
           <div class="project-links">
-            <a href="https://shymohn99.github.io/nuclear-decay-lab/" class="primary-link"><span data-en="Explore all four labs">4つの実験を見る</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://shymohn99.github.io/nuclear-decay-lab/" class="primary-link"><span data-en="Open labs">4つの実験を見る</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://github.com/shymohn99/nuclear-decay-lab" class="text-link" target="_blank" rel="noopener noreferrer"><span data-en="Source code">ソースコード</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
@@ -1478,6 +1496,7 @@
       const n = lifetimes.filter(x => x > t).length;
       const expected = lifetimes.length * 2 ** -t;
       select(steps, steps[t]);
+      retry.disabled = t === 0;
       dots.forEach((dot,i) => dot.classList.toggle('decayed', lifetimes[i] <= t));
       document.querySelector('.remaining-ring').setAttribute('stroke-dashoffset', lifetimes.length - n);
       document.querySelector('#actual').textContent = n;

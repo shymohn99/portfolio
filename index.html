@@ -118,7 +118,7 @@
 
     /* Navigation */
     .masthead { position: absolute; width: 100%; top: 0; z-index: 3; }
-    .bar, .identity, nav, .tools, .languages, .quick, .baseline, .scroll, .art-controls,
+    .bar, .identity, nav, .tools, .languages, .quick, .baseline, .art-controls,
     .toolbar, .filters, .discipline, .go, .socials, .socials a, .channels, .channels a, footer, footer a {
       display: flex;
       align-items: center;
@@ -235,8 +235,6 @@
       font-weight: 540;
       font-size: clamp(13px, 1vw, 17px);
     }
-    .scroll { gap: .85em; padding-block: 6px; }
-    .scroll svg { height: 1.8em; width: 1.08em; transition: transform .32s; }
     .art-controls { gap: .7em; }
     .art-controls output { letter-spacing: .04em; margin-right: 1em; font-variant-numeric: tabular-nums; }
     .art-controls button {
@@ -305,13 +303,8 @@
     .go svg { font-size: clamp(19px, 1.65vw, 30px); transition: transform .24s, color .24s; }
 
     /* Selected projects and profile */
-    .works { display: grid; grid-template-columns: 1fr 1fr; gap: 2.7vw; }
-    .project { display: grid; grid-template-columns: 1fr auto; align-content: start; column-gap: 3vw; }
-    .poster { grid-column: 1/-1; overflow: hidden; margin-bottom: clamp(20px, 2vw, 34px); }
+    .poster { overflow: hidden; }
     .poster svg { width: 100%; height: auto; transition: transform .8s cubic-bezier(.2,.6,.2,1); }
-    .project h3 { font-size: clamp(22px, 2vw, 38px); }
-    .project p { font-size: clamp(14px, 1.11vw, 20px); color: var(--body); line-height: 1.95; margin-top: .7em; }
-    .project .go { align-self: start; color: var(--ink); margin-top: .35em; }
     .profile-sheet { display: grid; grid-template-columns: 1fr 1.07fr; gap: 8vw; }
     .bio { align-self: start; }
     .bio h3 { font-size: clamp(32px, 3.1vw, 58px); line-height: 1.25; }
@@ -338,10 +331,8 @@
       nav a:hover::after, .socials a:hover::after { transform: scaleX(1); }
       .quick a:hover, .languages button:hover, .theme:hover, .filters button:hover, .channels a:hover { color: var(--accent); }
       .art-controls button:hover { background: var(--ink); color: var(--bg); }
-      .scroll:hover svg { transform: translateY(5px); }
       .record:hover { background: var(--highlight); }
       a:hover .go svg { transform: translate(3px,-3px); color: var(--accent); }
-      .project:hover .poster svg { transform: scale(1.04); }
     }
     @media (prefers-reduced-motion: no-preference) {
       :root { scroll-behavior: smooth; }
@@ -377,7 +368,6 @@
       .caption { grid-column: 1; }
       .results { grid-column: 2; }
       .go { grid-column: 3; }
-      .project .go { grid-column: 2; }
     }
     @media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
       :root { --gutter: 6vw; --header: 72px; scroll-padding-top: 12px; }
@@ -440,7 +430,7 @@
       .art-controls button { width: 36px; height: 36px; }
       .toolbar { margin-bottom: 20px; gap: 16px; }
       .filters { gap: 0 1.25em; }
-      .profile-sheet, .works { grid-template-columns: 1fr; gap: 42px; }
+      .profile-sheet { grid-template-columns: 1fr; gap: 42px; }
       .profile-sheet { gap: 28px; }
       h2 { font-size: clamp(36px, 8.8vw, 53px); }
       .facts div { grid-template-columns: 32% 1fr; }
@@ -450,15 +440,12 @@
     @media (max-width: 600px) {
       .record { grid-template-columns: 1fr auto; align-items: start; gap: 11px .45em; padding-block: 23px; }
       .discipline { grid-column: 1; line-height: 21px; font-size: 12px; }
-      .caption, .results, .project .caption { grid-column: 1 / -1; }
+      .caption, .results { grid-column: 1 / -1; }
       .record .go { grid-row: 1; grid-column: 2; }
       .results { justify-content: start; text-align: left; color: var(--accent); }
       .results.seasons { align-items: start; }
       .results span + span::before { padding-inline: .1em; }
       .caption h3 { font-size: 18px; }
-      .project { position: relative; }
-      .project .go { position: absolute; top: calc(46.1vw + 19px); right: 0; }
-      .project h3 { padding-right: 1.8em; font-size: 21px; }
       .filters { gap: 0 .95em; font-size: 12px; }
       .facts div { grid-template-columns: 1fr; }
     }
@@ -472,9 +459,209 @@
       .art-controls { gap: 5px; }
     }
     @media (max-width: 350px) {
-      .scroll { font-size: 0; }
-      .scroll svg { font-size: 13px; }
       .lead { font-size: 12.5px; }
+    }
+    /* Cover, navigation and the project index */
+    :root { scroll-padding-top: 70px; }
+    :root:not(:lang(en)) { --jp: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic Medium", Meiryo, sans-serif; }
+    .masthead.interactive { position: fixed; transition: background-color .2s; }
+    .masthead.scrolled { border-bottom: 1px solid var(--line); background: color-mix(in srgb,var(--bg) 94%,transparent); backdrop-filter: blur(14px); }
+    .masthead.scrolled .bar { height: 64px; }
+    #nav [aria-current] { color: var(--accent); }
+    #nav [aria-current]::after { transform: none; }
+    .masthead .bar { transition: height .22s; }
+    .bar .identity { flex: none; }
+    .bar .languages button { min-width: 31px; }
+    .lead p:first-child { font-size: 1.1em; color: var(--ink); font-weight: 520; }
+    .lead p + p { margin-top: 3px; color: var(--body); }
+    .hero-links,.project-links { display: flex; align-items: center; flex-wrap: wrap; gap: 9px clamp(22px,2.5vw,44px); }
+    .hero-links { margin-top: clamp(22px,2.35vw,48px); }
+    .primary-link,.text-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: .82em; min-height: 45px;
+      font-size: clamp(14px,1.09vw,18px); line-height: 1.4; font-weight: 630;
+      transition: color .2s, background-color .2s;
+    }
+    .primary-link { background: #85b1ff; color: #081225; padding: .98em 1.45em; border-radius: 6px; gap: 1.55em; }
+    :root[data-theme="light"] .primary-link { background: #1a53cf; color: #fff; }
+    .primary-link svg,.text-link svg { width: 1.14em; height: 1.14em; transition: translate .2s; }
+    .text-link svg { color: var(--accent); }
+    .hero-links svg { transform: rotate(90deg); }
+    .baseline .quick { margin-top: 0; gap: .45em; }
+    .baseline .quick a { width: 42px; height: 42px; }
+    .chapter { scroll-margin-top: 0; }
+    #works { padding-top: clamp(44px,4.5vw,92px); }
+    #works h2 { margin-bottom: clamp(22px,2.9vw,48px); }
+    .chapter > h2,.toolbar h2 { letter-spacing: -.052em; }
+    .feature {
+      display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.25fr);
+      grid-template-areas: "title preview" "story preview"; column-gap: clamp(42px,5.6vw,120px);
+      grid-template-rows: 1fr auto; align-items: center;
+      border-top: 1px solid var(--line); padding-block: clamp(28px,3.25vw,64px);
+    }
+    .feature-title { grid-area: title; align-self: end; }
+    .role { font-size: clamp(12px, .97vw, 16px); line-height: 1.5; font-weight: 620; color: var(--accent); letter-spacing: .04em; }
+    .feature h3 { font-size: clamp(42px,4.45vw,87px); line-height: 1.1; letter-spacing: -.058em; font-weight: 560; margin: 14px 0 .42em; }
+    .feature h3 span { color: var(--accent); }
+    .feature-title p { font-size: clamp(18px,1.47vw,27px); line-height: 1.7; font-weight: 580; text-wrap: pretty; word-break: auto-phrase; }
+    .feature-body { grid-area: story; align-self: start; padding: 12px 0 clamp(4px,2vw,52px); }
+    .feature-body p,.process-grid p,.community-link .caption p {
+      font-size: clamp(14px,1.12vw,19px); line-height: 1.98; color: var(--body); text-wrap: pretty; word-break: auto-phrase;
+    }
+    .project-links { margin-top: clamp(20px,2.1vw,42px); }
+    .experiment {
+      --fire: #ff8069; --ice: #54d4ef;
+      grid-area: preview; align-self: center; color-scheme: dark; margin: 0; min-width: 0;
+      border: 1px solid #293851; background: #0b1120; color: white; border-radius: 12px; overflow: clip;
+      font-variant-numeric: tabular-nums;
+    }
+    .experiment figcaption,.experiment figcaption div,.rerun,.sample-reading,.sample-reading > div {
+      display: flex; align-items: center;
+    }
+    .experiment figcaption,.sample-reading { padding: 11px clamp(14px,1.65vw,28px); justify-content: space-between; gap: 12px; }
+    .experiment figcaption { border-bottom: 1px solid #23314a; }
+    .experiment figcaption div { gap: 4px 16px; flex-wrap: wrap; font-size: clamp(16px,1.3vw,22px); }
+    .experiment figcaption div span,.sample-reading span,.sample-reading small { font-size: clamp(12px,.97vw,16px); color: #bbcae5; }
+    .rerun { gap: 7px; min-height: 40px; padding-inline: 9px; margin-right: -6px; font-size: 13px; font-weight: 650; color: #aac9ff; white-space: nowrap; border-radius: 6px; }
+    .rerun svg { font-size: 17px; }
+    .experiment-field {
+      background: linear-gradient(#8ab4ff08 1px, transparent 1px), linear-gradient(90deg,#8ab4ff08 1px, transparent 1px), radial-gradient(ellipse, #132d5b, #050c1b 76%);
+      background-size: 36px 36px,36px 36px,100% 100%;
+      display: flex; align-items: center;
+    }
+    .experiment-field svg { width: 100%; height: auto; margin: 0; }
+    #sample-atoms use { fill: #fff5e5; color: var(--fire); transition: fill .28s, color .28s; }
+    #sample-atoms .decayed { color: var(--ice); fill: #091b36; }
+    .remaining-ring { transition: stroke-dashoffset .32s ease-out; }
+    .sample-reading { border-top: 1px solid #23314a; padding-block: 12px 10px; }
+    .sample-reading > div { gap: 7px; }
+    .sample-reading b { font-weight: 630; font-size: clamp(19px,1.5vw,30px); margin-left: 3px; }
+    .sample-reading i { width: 7px; height: 7px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 9px var(--fire); }
+    .times { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 0 clamp(14px,1.65vw,28px) 18px; gap: 6px; }
+    .times button { min-height: 43px; border-radius: 6px; border: 1px solid #38445a; color: #dee7ff; font-size: clamp(13px,1vw,16px); font-weight: 580; }
+    .times button[aria-pressed="true"] { color: #b3d2ff; background: #192e51; border-color: #81b0ff; }
+    .experiment :focus-visible { outline-color: white; }
+    .process { border-block: 1px solid var(--line); }
+    .process summary { list-style: none; min-height: 74px; padding: 16px 0; cursor: pointer; font-weight: 610; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .process summary::-webkit-details-marker { display:none; }
+    .process-tools { margin-left: auto; color: var(--quiet); font-size: 14px; font-weight: 500; }
+    .process summary i { position: relative; width: 18px; height: 18px; }
+    .process summary i::before,.process summary i::after { content: ""; position: absolute; background: var(--accent); inset: 8px 0; }
+    .process:not([open]) summary i::after { transform: rotate(90deg); }
+    .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vw; padding: 14px 0 32px; }
+    .process-grid > div { display: flex; flex-direction: column; align-items: start; }
+    .process-grid h4 { font-size: clamp(17px,1.3vw,24px); line-height: 1.6; margin: 0 0 10px; }
+    .process-grid p { margin-bottom: 10px; }
+    .process-grid a { margin-top: auto; color: var(--accent); }
+    .community-link { display: grid; grid-template-columns: minmax(200px, 24%) minmax(0,1fr) auto; align-items: center; column-gap: 4vw; padding-block: clamp(28px,3vw,58px); }
+    .community-link .poster { grid-column: 1; margin: 0; border-radius: 6px; }
+    .community-link h3 { margin-block: 8px; font-size: clamp(23px,2.1vw,39px); font-weight: 570; letter-spacing: -.034em; }
+    .community-link .caption p { max-width: 46em; margin-top: 0; }
+    .community-link .go { grid-column: 3; }
+    .email-row { display: flex; position: relative; align-items: center; gap: clamp(6px,1vw,20px); }
+    #copy-email { display: grid; place-items: center; width: 44px; height: 44px; font-size: clamp(19px,1.6vw,28px); color: var(--quiet); border-radius: 6px; }
+    #copy-email svg { width: 1em; height: 1em; color: inherit; }
+    #copy-status { position: absolute; top: calc(100% + 5px); left: 0; color: var(--accent); font-size: 13px; }
+    @media (hover:hover) {
+      .primary-link:hover { filter: brightness(1.1); }
+      .hero-links a:hover svg { translate: 0 3px; }
+      .text-link:hover,.process summary:hover,.community-link:hover h3 { color: var(--accent); }
+      .project-links a:hover svg,.process-grid a:hover svg { translate: 2px -2px; }
+      .rerun:hover,.times button:hover { background: #1d3051; }
+      #copy-email:hover { background: var(--highlight); color: var(--accent); }
+      .community-link:hover .poster svg { transform: scale(1.035); }
+    }
+    @media (min-width: 1081px) and (max-height: 725px) {
+      .stage { padding-block: 104px 103px; }
+      .lead { margin-top: 20px; }
+    }
+    @media (max-width: 1080px) {
+      .feature { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 0 28px; }
+      .project-links { column-gap: 16px; }
+      .primary-link { padding-inline: 1.13em; gap: .86em; }
+      .community-link .caption { grid-column: 2; }
+    }
+    @media (max-width: 900px), (max-width: 1080px) and (orientation: portrait) {
+      .feature { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "preview" "story"; gap: 21px; }
+      .feature-body { padding: 0; }
+      .feature-title p { max-width: 34em; }
+      .experiment { width: 100%; }
+      .process-grid { grid-template-columns: 1fr; gap: 22px; }
+      .process-grid p { margin-bottom: 2px; }
+      .process-tools { display: none; }
+      .experiment-field svg { max-height: 38svh; }
+    }
+    @media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
+      :root { --header: 66px; scroll-padding-top: 62px; }
+      .masthead.scrolled .bar { height: 58px; }
+      .masthead.scrolled nav { top: 58px; }
+      .stage { padding-block: calc(var(--header) + 23px) 18px; gap: 12px; }
+      .intro { display: contents; }
+      .nameplate { order: -1; }
+      .signature { margin-bottom: 5px; }
+      .cover-copy { width: 100%; }
+      .art { width: min(101vw, max(238px, 46svh)); margin-block: -4%; }
+      .lead,:root:lang(en) .lead { margin-top: 0; text-wrap: pretty; line-height: 1.75; font-size: clamp(13px, 3.45vw, 18px); }
+      .lead p:first-child { font-size: 1.08em; }
+      .hero-links { margin-top: 19px; }
+      .baseline { margin-top: 6px; }
+      .baseline .quick { gap: 1px; font-size: 18px; }
+      .baseline .quick a { width: 36px; }
+      .art-controls button { width: 38px; height: 38px; }
+      .community-link { grid-template-columns: 25% minmax(0,1fr) auto; column-gap: 18px; }
+      .community-link .go { grid-column: 3; }
+      .process summary { min-height: 64px; font-size: 15px; }
+      .chapter h2 { margin-bottom: .75em; }
+      .toolbar h2 { margin-bottom: 0; }
+      .chapter h2 span { display: inline; }
+      .chapter .toolbar { gap: 9px; }
+      .facts div { gap: .5em; }
+      .contact .channels { row-gap: 38px; }
+      .email-row a { font-size: min(4.85vw, 32px); }
+    }
+    @media (max-width:600px) {
+      .feature { padding-top: 22px; gap: 16px; }
+      .feature h3 { margin: 9px 0 12px; font-size: clamp(37px,10vw,50px); }
+      .feature-title p { font-size: 17px; line-height: 1.65; }
+      .feature-body p { font-size: 14px; line-height: 1.9; }
+      .project-links { column-gap: 21px; margin-top: 14px; }
+      .experiment figcaption { padding-block: 6px; }
+      .experiment figcaption div { gap: 2px 9px; }
+      .experiment-field { min-height: 167px; }
+      .sample-reading { padding-block: 8px; }
+      .sample-reading > div { gap: 5px; }
+      .times { gap: 4px; padding: 0 10px 11px; }
+      .times button { font-size: 12px; min-height: 42px; line-height: 1.2; padding: 0 2px; }
+      .community-link { grid-template-columns: minmax(0,1fr) auto; column-gap: 6px; row-gap: 17px; }
+      .community-link .poster { grid-column: 1 / -1; }
+      .community-link .caption { grid-column: 1 / -1; grid-row: 2; }
+      .community-link .go { grid-row: 2; grid-column: 2; align-self: start; padding-top: 5px; }
+      .record { padding-block: 18px; gap: 7px; }
+      .record .caption p { margin-top: 2px; }
+      .record .results { font-size: 14px; }
+      .chapter .toolbar h2 span { display:none; }
+      .filters { font-size: 13px; gap: 0 1em; }
+    }
+    @media (max-width: 390px) {
+      .times button:lang(en) { font-size: 11px; }
+      .art-controls { gap: 4px; }
+      .art-controls output { font-size: 11px; }
+      .filters { font-size: 12.5px; gap: 0 .85em; }
+      .project-links,.hero-links { gap: 9px 14px; }
+      .primary-link,.text-link { font-size: 13px; gap: .65em; }
+      .bar .languages button { min-width: 27px; }
+    }
+    @media (max-width: 360px) {
+      .baseline .quick a { width: 31px; }
+      .art-controls button { width: 34px; height: 34px; }
+      .art-controls output { letter-spacing: 0; font-size: 10px; }
+      .filters { font-size: 12px; gap: 0 .65em; }
+      .times button { font-size: 11px; }
+      .times button:lang(en) { word-spacing: -1px; }
+      .chapter .toolbar h2 { font-size: 32px; }
+      .primary-link { padding-inline: .88em; }
+      .sample-reading { padding-inline: 10px; }
+      .experiment figcaption div { align-items: start; flex-direction: column; }
+      .experiment figcaption div strong { font-size: 14px; }
     }
   </style>
   <style id="embedded-font">
@@ -583,7 +770,7 @@
   </style>
 </head>
 <body id="top">
-  <a class="skip" href="#achievements" data-en="Skip to achievements">実績へスキップ</a>
+  <a class="skip" href="#works" data-en="Skip to the featured work">代表作へスキップ</a>
   <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -636,10 +823,10 @@
     <div class="bar wrap">
       <a class="identity" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Shymohn</a>
       <nav id="nav" aria-label="メインメニュー" data-en-label="Main navigation">
-        <a href="#achievements">Achievements</a>
-        <a href="#works">Works</a>
-        <a href="#profile">Profile</a>
-        <a href="#contact">Contact</a>
+        <a href="#works" data-en="Work">作品・活動</a>
+        <a href="#achievements" data-en="Achievements">受賞・研究</a>
+        <a href="#profile" data-en="Profile">プロフィール</a>
+        <a href="#contact" data-en="Contact">連絡先</a>
       </nav>
       <div class="tools">
         <div class="languages" role="group" aria-label="表示言語" data-en-label="Language" hidden>
@@ -672,20 +859,27 @@
           </svg>
         </div>
         <div class="intro">
-          <p class="signature" lang="ja">霜崎 洸我</p>
-          <h1 id="name" lang="en">Koga <br>Shimosaki<span aria-hidden="true">.</span></h1>
-          <div class="lead">
-            <p data-en="High school student exploring nuclear physics, competitive programming and linguistics.">原子力物理、競技プログラミング、言語学に取り組む高校生。</p>
-            <p data-en="INSO 2026 gold medalist, ranked 8th worldwide.">国際原子力科学オリンピック2026 金メダル・世界8位。</p>
+          <div class="nameplate">
+            <p class="signature" lang="ja">霜崎 洸我</p>
+            <h1 id="name" lang="en">Koga <br>Shimosaki<span aria-hidden="true">.</span></h1>
           </div>
+          <div class="cover-copy">
+            <div class="lead">
+              <p data-en="I’m a high school student building interactive tools to explore nuclear physics.">原子核の変化を、コードで可視化する高校生です。</p>
+              <p data-en="INSO 2026 gold medalist · 8th worldwide">国際原子力科学オリンピック2026　金メダル・世界8位</p>
+            </div>
+            <div class="hero-links">
+              <a href="#works" class="primary-link"><span data-en="View my work">代表作を見る</span><svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+              <a href="#achievements" class="text-link"><span data-en="Awards &amp; research">受賞・研究</span><svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="baseline">
           <div class="quick">
             <a href="https://github.com/shymohn99" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#github-icon"/></svg></a>
             <a href="https://x.com/Shymohn" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="#x-icon"/></svg></a>
             <a href="mailto:shymohn.contact@gmail.com" aria-label="メールを送る" data-en-label="Send email"><svg aria-hidden="true"><use href="#email"/></svg></a>
           </div>
-        </div>
-        <div class="baseline">
-          <a class="scroll" href="#achievements"><svg aria-hidden="true" viewBox="0 0 16 30"><path d="M8 0v28m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Scroll</a>
           <div class="art-controls" role="group" aria-label="軌道アニメーション" data-en-label="Artwork controls" hidden>
             <output>01 / Orbital</output>
             <button class="prev" type="button" aria-label="前の図形" data-en-label="Previous figure"><svg aria-hidden="true"><use href="#arrow-right"/></svg></button>
@@ -701,9 +895,267 @@
       </div>
     </section>
 
+    <section class="wrap chapter" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">Works<span data-en="Projects &amp; activities">作品・活動</span></h2>
+      <article class="feature" aria-labelledby="feature-title">
+        <div class="feature-title">
+          <span class="role" data-en="Interactive science · Design &amp; development">科学シミュレーション　／　設計・実装</span>
+          <h3 id="feature-title">Phenomena<span>.</span></h3>
+          <p data-en="After one half-life, will exactly 64 of 128 nuclei remain?">原子核が128個あったら、半減期が過ぎたとき、必ず64個残る？</p>
+        </div>
+        <figure class="experiment" aria-labelledby="sample-title">
+          <figcaption>
+            <div><strong id="sample-title" data-en="Iodine-131">ヨウ素131</strong><span data-en="Half-life 8.02 days">半減期 8.02日</span></div>
+            <button type="button" class="rerun" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4v6h6"/><path d="M4.4 10a8 8 0 1 1 1.3 7"/></svg>
+              <span data-en="New trial">再試行</span>
+            </button>
+          </figcaption>
+          <div class="experiment-field">
+            <svg viewBox="0 0 640 320" role="img" aria-label="塗りつぶした点は残ったヨウ素の原子核、輪は壊変した原子核" data-en-label="Solid dots are remaining iodine nuclei. Rings have decayed.">
+              <defs>
+                <radialGradient id="scatter"><stop stop-color="white" stop-opacity=".9"/><stop offset=".24" stop-color="white" stop-opacity=".42"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+                <mask id="halos"><circle cx="18" cy="18" r="18" fill="url(#scatter)"/></mask>
+                <g id="sample-particle">
+                  <circle cx="18" cy="18" r="18" mask="url(#halos)" fill="currentColor" transform="translate(-18 -18)"/>
+                  <circle r="3.6" stroke="currentColor" stroke-width="1.7"/>
+                </g>
+              </defs>
+              <g id="sample-atoms">
+                <use href="#sample-particle" transform="translate(496 154) scale(1.15)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(25 115) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(42 242) scale(0.79)"/>
+                <use href="#sample-particle" transform="translate(129 103) scale(0.88)"/>
+                <use href="#sample-particle" transform="translate(124 230) scale(0.91)"/>
+                <use href="#sample-particle" transform="translate(447 86) scale(1.09)"/>
+                <use href="#sample-particle" transform="translate(193 64) scale(1.12)"/>
+                <use href="#sample-particle" transform="translate(470 175) scale(0.94)"/>
+                <use href="#sample-particle" transform="translate(544 100) scale(1.15)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(587 157) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(497 95) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(525 42) scale(0.85)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(538 235) scale(0.82)"/>
+                <use href="#sample-particle" transform="translate(471 103) scale(0.79)"/>
+                <use href="#sample-particle" transform="translate(603 287) scale(0.85)"/>
+                <use href="#sample-particle" transform="translate(175 244) scale(0.88)"/>
+                <use href="#sample-particle" transform="translate(185 302) scale(1.06)"/>
+                <use href="#sample-particle" transform="translate(405 245) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(190 192) scale(1.15)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(150 74) scale(1.18)"/>
+                <use href="#sample-particle" transform="translate(452 19) scale(1.06)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(360 35) scale(1.15)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(110 135) scale(0.79)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(623 108) scale(0.91)"/>
+                <use href="#sample-particle" transform="translate(242 284) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(567 89) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(384 304) scale(0.91)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(36 149) scale(0.79)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(349 262) scale(1.21)"/>
+                <use href="#sample-particle" transform="translate(94 170) scale(1.15)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(443 166) scale(1.12)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(600 14) scale(1.03)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(119 194) scale(1.06)"/>
+                <use href="#sample-particle" transform="translate(472 237) scale(1.21)"/>
+                <use href="#sample-particle" transform="translate(178 167) scale(0.82)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(139 158) scale(0.97)"/>
+                <use href="#sample-particle" transform="translate(326 293) scale(1.09)"/>
+                <use href="#sample-particle" transform="translate(480 55) scale(0.97)"/>
+                <use href="#sample-particle" transform="translate(60 68) scale(0.94)"/>
+                <use href="#sample-particle" transform="translate(432 114) scale(1.12)"/>
+                <use href="#sample-particle" transform="translate(518 64) scale(1.21)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(166 269) scale(1.18)"/>
+                <use href="#sample-particle" transform="translate(618 204) scale(1.15)"/>
+                <use href="#sample-particle" transform="translate(294 259) scale(1.24)"/>
+                <use href="#sample-particle" transform="translate(516 260) scale(0.88)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(563 171) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(110 286) scale(0.97)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(456 207) scale(1.15)"/>
+                <use href="#sample-particle" transform="translate(81 277) scale(1.21)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(25 170) scale(1.12)"/>
+                <use href="#sample-particle" transform="translate(235 229) scale(0.91)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(448 259) scale(0.85)"/>
+                <use href="#sample-particle" transform="translate(89 36) scale(1.09)"/>
+                <use href="#sample-particle" transform="translate(243 59) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(386 32) scale(1.00)"/>
+                <use href="#sample-particle" transform="translate(142 26) scale(1.21)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(278 66) scale(0.85)"/>
+                <use href="#sample-particle" transform="translate(218 244) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(223 87) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(86 196) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(271 279) scale(1.24)"/>
+                <use href="#sample-particle" transform="translate(208 124) scale(0.97)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(182 34) scale(1.12)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(427 305) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(495 269) scale(1.24)"/>
+                <use href="#sample-particle" transform="translate(562 32) scale(1.21)"/>
+                <use href="#sample-particle" transform="translate(579 123) scale(0.91)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(69 118) scale(0.97)"/>
+                <use href="#sample-particle" transform="translate(83 226) scale(1.21)"/>
+                <use href="#sample-particle" transform="translate(207 39) scale(1.09)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(99 58) scale(1.24)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(623 136) scale(1.06)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(284 299) scale(0.76)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(155 192) scale(0.85)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(318 24) scale(1.06)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(57 206) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(625 236) scale(0.97)"/>
+                <use href="#sample-particle" transform="translate(424 153) scale(1.09)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(25 208) scale(1.18)"/>
+                <use href="#sample-particle" transform="translate(620 258) scale(0.82)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(530 127) scale(1.24)"/>
+                <use href="#sample-particle" transform="translate(554 203) scale(0.82)"/>
+                <use href="#sample-particle" transform="translate(146 293) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(402 101) scale(0.79)"/>
+                <use href="#sample-particle" transform="translate(24 89) scale(0.76)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(431 198) scale(0.94)"/>
+                <use href="#sample-particle" transform="translate(93 255) scale(0.79)"/>
+                <use href="#sample-particle" transform="translate(535 283) scale(0.76)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(560 57) scale(1.24)"/>
+                <use href="#sample-particle" transform="translate(251 252) scale(1.12)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(148 240) scale(1.18)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(505 295) scale(1.00)"/>
+                <use href="#sample-particle" transform="translate(514 170) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(473 269) scale(1.09)"/>
+                <use href="#sample-particle" transform="translate(78 152) scale(1.18)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(105 92) scale(0.82)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(162 140) scale(1.21)"/>
+                <use href="#sample-particle" transform="translate(31 42) scale(1.21)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(609 86) scale(1.06)"/>
+                <use href="#sample-particle" transform="translate(208 208) scale(1.09)"/>
+                <use href="#sample-particle" transform="translate(181 123) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(450 229) scale(0.91)"/>
+                <use href="#sample-particle" transform="translate(244 20) scale(0.76)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(278 28) scale(1.15)"/>
+                <use href="#sample-particle" transform="translate(504 226) scale(1.03)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(59 181) scale(1.03)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(217 279) scale(0.91)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(464 149) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(584 232) scale(1.12)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(203 166) scale(1.06)"/>
+                <use href="#sample-particle" transform="translate(562 297) scale(1.18)"/>
+                <use href="#sample-particle" transform="translate(513 203) scale(0.94)"/>
+                <use href="#sample-particle" transform="translate(62 256) scale(1.00)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(353 56) scale(1.15)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(221 144) scale(1.03)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(52 302) scale(1.15)"/>
+                <use href="#sample-particle" transform="translate(412 272) scale(1.00)"/>
+                <use href="#sample-particle" transform="translate(412 16) scale(1.09)"/>
+                <use href="#sample-particle" transform="translate(166 96) scale(1.21)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(118 26) scale(0.79)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(120 66) scale(1.12)"/>
+                <use href="#sample-particle" transform="translate(395 73) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(552 259) scale(1.18)"/>
+                <use href="#sample-particle" transform="translate(582 46) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(28 293) scale(0.94)" class="decayed"/>
+                <use href="#sample-particle" transform="translate(603 173) scale(1.03)"/>
+                <use href="#sample-particle" transform="translate(577 257) scale(1.18)"/>
+                <use href="#sample-particle" transform="translate(115 157) scale(0.85)"/>
+              </g>
+              <g transform="translate(320 160)" fill="none">
+                <circle r="90" stroke="#7898c3" stroke-width="5" stroke-dasharray="1 4.65" opacity=".7"/>
+                <circle r="81" stroke="#54d4ef" stroke-width="3"/>
+                <circle class="remaining-ring" r="81" stroke="#ff8069" pathLength="128" stroke-dasharray="128" stroke-dashoffset="61" transform="rotate(-90)" stroke-width="4"/>
+                <circle r="74" fill="#0b152b" stroke="#345083"/>
+                <g fill="#fff" text-anchor="middle" font-weight="650">
+                  <text x="-13" y="-5" font-size="21">131</text><text x="-13" y="17" font-size="16">53</text>
+                  <text x="16" y="17" font-size="55">I</text>
+                  <text y="49" font-size="17" fill="#9baed0">β⁻</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="sample-reading">
+            <div><i></i><span data-en="Remaining">残った原子核</span><b id="actual">67</b><small>/ 128</small></div>
+            <div><span data-en="Expected">理論値</span><b id="expected">64</b></div>
+          </div>
+          <div class="times" role="group" aria-label="経過した半減期の回数" data-en-label="Elapsed half-lives" hidden>
+            <button type="button" aria-pressed="false" data-en="Start">開始時</button>
+            <button type="button" aria-pressed="true" data-en="1 half-life">1半減期</button>
+            <button type="button" aria-pressed="false" data-en="2 half-lives">2半減期</button>
+            <button type="button" aria-pressed="false" data-en="3 half-lives">3半減期</button>
+          </div>
+          <output id="trial-result" class="sr-only" aria-live="polite"></output>
+        </figure>
+        <div class="feature-body">
+          <p data-en="I built four browser experiments to explore questions like this. Try another run. The prediction stays the same, but the number of nuclei left can change.">そんな疑問を自分で確かめられるよう、ブラウザで動く4つの実験を作りました。「再試行」を押すと、理論値は同じでも、残る数が変わることがわかります。</p>
+          <div class="project-links">
+            <a href="https://shymohn99.github.io/nuclear-decay-lab/" class="primary-link"><span data-en="Explore all four labs">4つの実験を見る</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/shymohn99/nuclear-decay-lab" class="text-link" target="_blank" rel="noopener noreferrer"><span data-en="Source code">ソースコード</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <details class="process">
+        <summary><span data-en="Design notes &amp; implementation">設計の工夫と実装</span><span class="process-tools">TypeScript · React · Canvas</span><i aria-hidden="true"></i></summary>
+        <div class="process-grid">
+          <div>
+            <h4 data-en="Start with a question">粒子とグラフをつなぐ</h4>
+            <p data-en="An individual decay is unpredictable. I show the same trial as changing particles and as a graph so you can compare it with the theoretical curve.">一つひとつの壊変にはばらつきがあります。同じ試行を粒子とグラフで表示し、目の前の変化と理論曲線を見比べられるようにしました。</p>
+            <a href="https://shymohn99.github.io/nuclear-decay-lab/labs/decay/?nuclide=I-131" class="text-link"><span data-en="Observe iodine-131">ヨウ素131を観察する</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div>
+            <h4 data-en="Separate time from playback">再生速度と実験結果を切り離す</h4>
+            <p data-en="Each nucleus is assigned a decay time from a seeded random sequence. You can rewind, change playback speed and return to exactly the same observation.">乱数のシードから、それぞれの原子核が壊変する時刻を先に決めます。途中で再生速度を変えても、同じ時点に戻れば同じ結果が得られます。</p>
+            <a href="https://shymohn99.github.io/nuclear-decay-lab/about/#decay" class="text-link"><span data-en="Read about the model">モデルと出典を読む</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div>
+            <h4 data-en="Put the observation first">スマホでも観察から始める</h4>
+            <p data-en="The original nuclide list pushed the experiment below the fold. Moving it into a picker brought the particle view and pause button onto the first screen at 390 × 844.">最初は核種の一覧が観察画面を押し下げていました。選択時だけ一覧を開く形に変え、幅390px・高さ844pxの画面に粒子と一時停止ボタンを収めました。</p>
+            <a href="https://shymohn99.github.io/nuclear-decay-lab/labs/atlas/" class="text-link"><span data-en="Browse the nuclide map">核種地図を試す</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </details>
+      <a class="community-link" href="https://aiyss.org/" target="_blank" rel="noopener noreferrer">
+          <div class="poster">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440">
+              <defs>
+                <linearGradient id="paper" x2=".18" y2="1">
+                  <stop stop-color="#a6caff"/>
+                  <stop offset=".5" stop-color="#eff7ff"/>
+                  <stop offset="1" stop-color="#c5ddff"/>
+                </linearGradient>
+                <linearGradient id="blue">
+                  <stop stop-color="#1771e4"/>
+                  <stop offset=".5" stop-color="#82bbff"/>
+                  <stop offset="1" stop-color="#1645c3"/>
+                </linearGradient>
+                <path id="thread" fill="none" stroke="url(#blue)" stroke-width="1.2"
+                      d="M-132 24C132 -70 246 375 500 144S741 11 988 177"/>
+                <g id="wave">
+                  <use href="#thread"/>
+                  <use href="#thread" transform="rotate(1 500 156) translate(0 -2.5)"/>
+                  <use href="#thread" transform="rotate(2 500 156) translate(0 -5)"/>
+                  <use href="#thread" transform="rotate(3 500 156) translate(0 -7.5)"/>
+                  <use href="#thread" transform="rotate(4 500 156) translate(0 -10)"/>
+                  <use href="#thread" transform="rotate(5 500 156) translate(0 -12.5)"/>
+                </g>
+                <g id="band">
+                  <use href="#wave"/>
+                  <use href="#wave" transform="rotate(6 500 156) translate(0 -15)"/>
+                  <use href="#wave" transform="rotate(12 500 156) translate(0 -30)"/>
+                  <use href="#wave" transform="rotate(18 500 156) translate(0 -45)"/>
+                  <use href="#wave" transform="rotate(24 500 156) translate(0 -60)"/>
+                  <use href="#wave" transform="rotate(30 500 156) translate(0 -75)"/>
+                  <use href="#wave" transform="rotate(36 500 156) translate(0 -90)"/>
+                </g>
+              </defs>
+              <rect width="840" height="440" fill="url(#paper)"/>
+              <use href="#band" transform="translate(-36 -66)"/>
+              <use href="#band" transform="translate(876 506) rotate(180)"/>
+              <text x="420" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="99" font-weight="bold" letter-spacing="-6" fill="#0c3496">AIYSS</text>
+            </svg>
+          </div>
+          <div class="caption">
+            <span class="role" data-en="Community">団体活動</span>
+            <h3 data-en="AIYSS Co-Representative">AIYSS 共同代表</h3>
+            <p data-en="AIYSS connects middle and high school students with peers and opportunities to work on real projects.">青少年科学者社会接続推進協会で、技術を持つ中高生が仕事や仲間と出会える場をつくっています。</p>
+          </div>
+          <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+    </section>
+
     <section id="achievements" class="wrap chapter" aria-labelledby="achievements-title">
       <div class="toolbar">
-        <h2 id="achievements-title">Achievements<span data-en="Awards &amp; research">実績</span></h2>
+        <h2 id="achievements-title">Achievements<span data-en="Awards &amp; research">受賞・研究</span></h2>
         <div class="filters" role="group" aria-label="分野で絞り込む" data-en-label="Filter by field" hidden>
           <button type="button" data-filter="all" aria-pressed="true" data-en="All">すべて</button>
           <button type="button" data-filter="science" aria-pressed="false" data-en="Science">科学</button>
@@ -849,135 +1301,13 @@
       </ul>
     </section>
 
-    <section class="wrap chapter" id="works" aria-labelledby="works-title">
-      <h2 id="works-title">Works<span data-en="Projects &amp; activities">作品・活動</span></h2>
-      <div class="works">
-        <a class="project" href="https://shymohn99.github.io/nuclear-decay-lab/" target="_blank" rel="noopener noreferrer">
-          <div class="poster">
-            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440">
-              <defs>
-                <radialGradient id="sky">
-                  <stop stop-color="#050b19"/>
-                  <stop offset=".5" stop-color="#0c1a3b"/>
-                  <stop offset=".8" stop-color="#17397b"/>
-                  <stop offset="1" stop-color="#0b1735"/>
-                </radialGradient>
-                <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="134" x2="400">
-                  <stop stop-color="#265bc2" stop-opacity="0"/>
-                  <stop offset="1" stop-color="#a5d7ff" stop-opacity=".62"/>
-                </linearGradient>
-                <g id="ray" fill="#e3f7ff">
-                  <path d="M134 0H400" stroke="url(#beam)" stroke-width="1.5"/>
-                  <circle cx="400" r="2.5"/>
-                  <circle cx="405" cy="11" r="1.2"/>
-                  <circle cx="226" cy="-8" r="1.5"/>
-                  <circle cx="298" cy="17" r="1"/>
-                  <circle cx="365" cy="-8" r="1"/>
-                  <circle cx="394" cy="-4" r="1.8"/>
-                </g>
-                <g id="burst">
-                  <use href="#ray"/>
-                  <use href="#ray" transform="rotate(1.5) scale(.75)" opacity=".56"/>
-                  <use href="#ray" transform="rotate(4) scale(.91)"/>
-                  <use href="#ray" transform="rotate(5) scale(.5)" opacity=".65"/>
-                  <use href="#ray" transform="rotate(8) scale(1.22)"/>
-                  <use href="#ray" transform="rotate(9) scale(.87)" opacity=".45"/>
-                  <use href="#ray" transform="rotate(10) scale(.81)"/>
-                  <use href="#ray" transform="rotate(13) scale(.65)"/>
-                  <use href="#ray" transform="rotate(17) scale(1.04)"/>
-                  <use href="#ray" transform="rotate(19) scale(.44)" opacity=".68"/>
-                  <use href="#ray" transform="rotate(22) scale(.75)"/>
-                  <use href="#ray" transform="rotate(23) scale(.96)"/>
-                  <use href="#ray" transform="rotate(27) scale(.56)"/>
-                  <use href="#ray" transform="rotate(28) scale(1.16)"/>
-                </g>
-                <g id="fan">
-                  <use href="#burst"/>
-                  <use href="#burst" transform="rotate(30) scale(.89)"/>
-                  <use href="#burst" transform="rotate(60) scale(1.1)"/>
-                </g>
-                <radialGradient id="shadow">
-                  <stop offset=".42" stop-color="#050b19"/>
-                  <stop offset=".99" stop-color="#050b19" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="840" height="440" fill="url(#sky)"/>
-              <g transform="translate(420 220) scale(1.25 .68) rotate(-8)">
-                <use href="#fan"/>
-                <use href="#fan" transform="rotate(90)"/>
-                <use href="#fan" transform="rotate(180)"/>
-                <use href="#fan" transform="rotate(270)"/>
-                <use href="#fan" transform="rotate(19) scale(.72)" opacity=".55"/>
-                <use href="#fan" transform="rotate(109) scale(.72)" opacity=".55"/>
-                <use href="#fan" transform="rotate(199) scale(.72)" opacity=".55"/>
-                <use href="#fan" transform="rotate(289) scale(.72)" opacity=".55"/>
-              </g>
-              <ellipse cx="420" cy="220" rx="390" ry="164" fill="url(#shadow)"/>
-              <text x="420" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="76" letter-spacing="-4" fill="#fff">Phenomena</text>
-            </svg>
-          </div>
-          <div class="caption">
-            <h3 data-en="Nuclear decay simulator">放射壊変シミュレーター</h3>
-            <p data-en="Watch individual nuclei decay and explore how half-life shapes the curve.">原子核が一つずつ崩壊する様子を観察し、半減期と原子核の数の関係を確かめられます。</p>
-          </div>
-          <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
-        <a class="project" href="https://aiyss.org/" target="_blank" rel="noopener noreferrer">
-          <div class="poster">
-            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440">
-              <defs>
-                <linearGradient id="paper" x2=".18" y2="1">
-                  <stop stop-color="#a6caff"/>
-                  <stop offset=".5" stop-color="#eff7ff"/>
-                  <stop offset="1" stop-color="#c5ddff"/>
-                </linearGradient>
-                <linearGradient id="blue">
-                  <stop stop-color="#1771e4"/>
-                  <stop offset=".5" stop-color="#82bbff"/>
-                  <stop offset="1" stop-color="#1645c3"/>
-                </linearGradient>
-                <path id="thread" fill="none" stroke="url(#blue)" stroke-width="1.2"
-                      d="M-132 24C132 -70 246 375 500 144S741 11 988 177"/>
-                <g id="wave">
-                  <use href="#thread"/>
-                  <use href="#thread" transform="rotate(1 500 156) translate(0 -2.5)"/>
-                  <use href="#thread" transform="rotate(2 500 156) translate(0 -5)"/>
-                  <use href="#thread" transform="rotate(3 500 156) translate(0 -7.5)"/>
-                  <use href="#thread" transform="rotate(4 500 156) translate(0 -10)"/>
-                  <use href="#thread" transform="rotate(5 500 156) translate(0 -12.5)"/>
-                </g>
-                <g id="band">
-                  <use href="#wave"/>
-                  <use href="#wave" transform="rotate(6 500 156) translate(0 -15)"/>
-                  <use href="#wave" transform="rotate(12 500 156) translate(0 -30)"/>
-                  <use href="#wave" transform="rotate(18 500 156) translate(0 -45)"/>
-                  <use href="#wave" transform="rotate(24 500 156) translate(0 -60)"/>
-                  <use href="#wave" transform="rotate(30 500 156) translate(0 -75)"/>
-                  <use href="#wave" transform="rotate(36 500 156) translate(0 -90)"/>
-                </g>
-              </defs>
-              <rect width="840" height="440" fill="url(#paper)"/>
-              <use href="#band" transform="translate(-36 -66)"/>
-              <use href="#band" transform="translate(876 506) rotate(180)"/>
-              <text x="420" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="99" font-weight="bold" letter-spacing="-6" fill="#0c3496">AIYSS</text>
-            </svg>
-          </div>
-          <div class="caption">
-            <h3 data-en="AIYSS Co-Representative">AIYSS 共同代表</h3>
-            <p data-en="AIYSS connects middle and high school students with peers and opportunities to work on real projects.">青少年科学者社会接続推進協会で、技術を持つ中高生が仕事や仲間と出会える場をつくっています。</p>
-          </div>
-          <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
-      </div>
-    </section>
-
     <section class="wrap chapter" id="profile" aria-labelledby="profile-title">
       <h2 id="profile-title">Profile<span data-en="About me">プロフィール</span></h2>
       <div class="profile-sheet">
         <div class="bio">
           <h3 data-en="Koga Shimosaki">霜崎 洸我</h3>
           <p class="alias" data-en="霜崎 洸我　/　@Shymohn">Koga Shimosaki　/　@Shymohn</p>
-          <p data-en="I represented Japan at the 2026 International Nuclear Science Olympiad in Saudi Arabia, winning a gold medal and placing eighth worldwide. In competitive programming, I focus on heuristic optimization in C++.">国際原子力科学オリンピック2026のサウジアラビア大会に日本代表として出場し、世界8位で金メダルを獲得しました。競技プログラミングでは、C++でヒューリスティック最適化に取り組んでいます。</p>
+          <p data-en="I represented Japan at the International Nuclear Science Olympiad in Saudi Arabia in 2026. I also compete in linguistics and work on heuristic optimization in C++.">2026年、サウジアラビアで開催された国際原子力科学オリンピックに日本代表として出場しました。競技プログラミングではC++でヒューリスティック最適化に取り組み、言語学オリンピックにも参加しています。</p>
           <div class="socials">
             <a href="https://github.com/shymohn99" target="_blank" rel="noopener noreferrer">GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://x.com/Shymohn" target="_blank" rel="noopener noreferrer">X<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -998,10 +1328,16 @@
     </section>
 
     <section class="wrap chapter contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact<span data-en="Get in touch">お問い合わせ</span></h2>
+      <h2 id="contact-title">Contact<span data-en="Get in touch">連絡先</span></h2>
       <p data-en="For questions about my work or ideas for research and collaboration, reach me by email or on X.">作品へのご質問や、共同制作・研究のご相談は、メールまたはXでお気軽にご連絡ください。</p>
       <div class="channels">
-        <a href="mailto:shymohn.contact@gmail.com">shymohn.contact@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="email-row">
+          <a href="mailto:shymohn.contact@gmail.com">shymohn.contact@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button type="button" id="copy-email" aria-label="メールアドレスをコピー" data-en-label="Copy email address" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg>
+          </button>
+          <span id="copy-status" role="status"></span>
+        </div>
         <a href="https://x.com/Shymohn" target="_blank" rel="noopener noreferrer">X / @Shymohn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
@@ -1124,6 +1460,87 @@
       .addEventListener('change', () => setMenu(false));
 
     header.classList.add('interactive');
+    // Interactive excerpt from Decay Lab. Revisiting a time retains the same trial.
+    function trial(seed) {
+      // Same seeded generator and lifetime distribution as Phenomena. Time is in half-lives.
+      return Array.from({length:128}, () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return -Math.log1p(-seed / 4294967296) / Math.LN2;
+      });
+    }
+    const dots = document.querySelectorAll('#sample-atoms use');
+    const times = document.querySelector('.times');
+    const steps = [...times.querySelectorAll('button')];
+    const retry = document.querySelector('.rerun');
+    const live = document.querySelector('#trial-result');
+    let seed = 131, t = 1, lifetimes = trial(seed);
+    function showTrial() {
+      const n = lifetimes.filter(x => x > t).length;
+      const expected = lifetimes.length * 2 ** -t;
+      select(steps, steps[t]);
+      dots.forEach((dot,i) => dot.classList.toggle('decayed', lifetimes[i] <= t));
+      document.querySelector('.remaining-ring').setAttribute('stroke-dashoffset', lifetimes.length - n);
+      document.querySelector('#actual').textContent = n;
+      document.querySelector('#expected').textContent = expected;
+      live.textContent = root.lang === 'ja'
+        ? '試行' + (seed - 130) + '、' + steps[t].textContent + '、残った原子核' + n + '個、理論値' + expected + '個'
+        : 'Trial ' + (seed - 130) + ', ' + steps[t].textContent + ', ' + n + ' remaining, ' + expected + ' expected';
+    }
+    steps.forEach((step,i) => step.addEventListener('click', () => { t = i; showTrial(); }));
+    retry.addEventListener('click', () => { lifetimes = trial(++seed); showTrial(); });
+    times.hidden = false;
+    retry.hidden = false;
+    showTrial();
+
+    const copyAddress = document.querySelector('#copy-email');
+    const copyStatus = document.querySelector('#copy-status');
+    let clearStatus;
+    copyAddress.hidden = false;
+    copyAddress.addEventListener('click', async () => {
+      const contact = document.querySelector('.email-row a');
+      clearTimeout(clearStatus);
+      try {
+        await navigator.clipboard.writeText(contact.textContent.trim());
+        copyStatus.textContent = root.lang === 'ja' ? 'コピーしました' : 'Address copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(contact.firstChild);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copyStatus.textContent = root.lang === 'ja' ? '選択したアドレスをコピーしてください' : 'Copy the selected address';
+      }
+      clearStatus = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
+    });
+    languages.forEach(button => button.addEventListener('click', () => {
+      copyStatus.textContent = '';
+      showTrial();
+    }));
+
+    // Keep navigation available on the long results page, without a layout shift.
+    const sections = [...nav.querySelectorAll('a')].map(a => [a,document.querySelector(a.hash)]);
+    let queued = false;
+    function updateNavigation() {
+      queued = false;
+      header.classList.toggle('scrolled', window.scrollY > 35);
+      const end = Math.ceil(window.scrollY + innerHeight) >= root.scrollHeight - 2;
+      let current;
+      for (const [a,section] of sections) {
+        if (end || section.getBoundingClientRect().top <= Math.min(185,innerHeight * .3)) current = a;
+      }
+      for (const [a] of sections) {
+        if (a === current) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      }
+    }
+    function queueNavigation() {
+      if (!queued) { queued = true; requestAnimationFrame(updateNavigation); }
+    }
+    window.addEventListener('scroll',queueNavigation,{ passive: true });
+    window.addEventListener('resize',queueNavigation);
+    new ResizeObserver(queueNavigation).observe(document.body);
+    updateNavigation();
+
     document.querySelectorAll('.languages, .theme, .menu, .filters').forEach(el => el.hidden = false);
   </script>
   <script>
@@ -1317,7 +1734,13 @@
       canvas.classList.add('painted');
       controls.hidden = false;
       pause.addEventListener('click', () => { paused = !paused; sync(); });
-      controls.querySelector('.prev').addEventListener('click', () => change(-1));
+      controls.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        change(e.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    controls.querySelector('.prev').addEventListener('click', () => change(-1));
       controls.querySelector('.next').addEventListener('click', () => change(1));
       const scene = canvas.closest('.hero');
       scene.addEventListener('pointermove', e => {

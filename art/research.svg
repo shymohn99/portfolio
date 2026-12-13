@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" fill="#101010" stroke="#101010" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.65" stroke="none"/><circle cx="6" cy="6" r="1.65" stroke="none"/>
+    </pattern>
+    <path id="spark" d="M0-25Q3-3 21 0Q3 3 0 25Q-3 3-21 0Q-3-3 0-25Z" stroke-width="3"/>
+  </defs>
+  <path d="M0 0H480V280H0Z" fill="#ff7964" stroke="none"/>
+  <path d="M0 0h161L0 85ZM480 280V164L339 280Z" fill="url(#dots)" opacity=".45" stroke="none"/>
+  <g transform="translate(242 133) rotate(17)">
+    <rect x="-10" y="-13" width="33" height="149" rx="13" fill="#ffcf22" transform="rotate(21)"/>
+    <path d="m-28 87-8 36" transform="rotate(21)" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M2 1 105 92" stroke-width="25"/>
+    <path d="M2 1 105 92" stroke-width="15" stroke="#ffe32f"/>
+    <path d="M-3-4 34 114" stroke-width="22"/>
+    <path d="M-3-4 34 114" stroke-width="12" stroke="#fff"/>
+  </g>
+  <g transform="rotate(-24 240 118)">
+    <path d="M101 111h78v33h-78Z" fill="#f4edd9"/>
+    <rect x="90" y="103" width="23" height="49" rx="5"/>
+    <path d="M147 91h125v72H147q-16-36 0-72" fill="#a78bfc"/>
+    <path d="M156 107h57" fill="none" stroke="#fff" stroke-width="6"/>
+    <path d="M195 78h150v98H195q-27-49 0-98Z" fill="#fff9e9"/>
+    <path d="M191 141q83 2 130-39l18 74H195Z" fill="url(#dots)" stroke="none"/>
+    <path d="M212 78q-17 55 1 98h20q-20-42-1-98Z" fill="#ffe31f"/>
+    <path d="M311 68h36v118h-36q-28-58 0-118"/>
+    <ellipse cx="348" cy="127" rx="26" ry="59" fill="#ffe137"/>
+    <ellipse cx="351" cy="127" rx="17" ry="48" fill="#72dbff" stroke-width="4"/>
+    <path d="M350 96q-6 14-6 33" stroke="#fff" stroke-width="5" fill="none"/>
+    <circle cx="223" cy="177" r="23" fill="#ffe538"/>
+    <circle cx="223" cy="177" r="8"/>
+  </g>
+  <g stroke-width="4.5" fill="none"><path d="m385 42 19-12m-13 31 36-6m-30 28 16 5M122 211l-16 15m31-3-6 19"/></g>
+  <use href="#spark" transform="translate(112 83) rotate(-9) scale(1.23)" fill="#fff"/>
+  <use href="#spark" transform="translate(178 42) rotate(0) scale(0.61)" fill="#ffdf1c"/>
+  <use href="#spark" transform="translate(384 172) rotate(0) scale(1.22)" fill="#fff"/>
+  <use href="#spark" transform="translate(423 217) rotate(0) scale(0.56)" fill="#ffe738"/>
+</svg>

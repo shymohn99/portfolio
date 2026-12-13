@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" fill="#101010" stroke="#101010" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.65" stroke="none"/><circle cx="6" cy="6" r="1.65" stroke="none"/>
+    </pattern>
+    <path id="spark" d="M0-25Q3-3 21 0Q3 3 0 25Q-3 3-21 0Q-3-3 0-25Z" stroke-width="3"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="1.25" stroke="none" fill="#647084"/></pattern>
+  </defs>
+  <path d="M0 0H720V320H0Z" fill="#11131d" stroke="none"/>
+  <path d="M0 0h720v320H0Z" stroke="none" fill="url(#grid)"/>
+  <g transform="translate(370 163) rotate(-15)" fill="none">
+    <circle r="130" stroke="#82a3ff" stroke-dasharray="2 10" stroke-width="2"/>
+    <g stroke-width="2.2" stroke="#658bff">
+      <ellipse rx="310" ry="94"/>
+      <ellipse rx="265" ry="105" transform="rotate(30)"/>
+      <ellipse rx="210" ry="107" transform="rotate(-25)"/>
+    </g>
+    <g stroke="none" fill="#fff62e">
+      <circle cx="-310" r="12"/><circle cx="201" cy="71" r="9"/><circle cx="230" cy="131" r="15"/>
+    </g>
+  </g>
+  <text x="360" y="194" font-family="Arial, sans-serif" font-weight="900" font-size="94" letter-spacing="-6" stroke="#fff" stroke-width="3" fill="#fff" text-anchor="middle">PHENOMENA</text>
+  <use href="#spark" transform="translate(615 60) rotate(0) scale(1.15)" fill="#fff"/>
+  <use href="#spark" transform="translate(95 251) rotate(0) scale(0.82)" fill="#fff"/>
+  <use href="#spark" transform="translate(196 70) rotate(0) scale(0.65)" fill="#fff"/>
+  <use href="#spark" transform="translate(411 248) rotate(0) scale(0.56)" fill="#fff"/>
+</svg>

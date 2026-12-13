@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" fill="#101010" stroke="#101010" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.65" stroke="none"/><circle cx="6" cy="6" r="1.65" stroke="none"/>
+    </pattern>
+    <path id="spark" d="M0-25Q3-3 21 0Q3 3 0 25Q-3 3-21 0Q-3-3 0-25Z" stroke-width="3"/>
+  </defs>
+  <path d="M0 0H480V280H0Z" fill="#73caff" stroke="none"/>
+  <path d="M0 188 174 280H0ZM480 91 333 0h147Z" opacity=".47" fill="url(#dots)" stroke="none"/>
+  <g transform="translate(234 144) rotate(-15)">
+    <g stroke-width="4"><path d="M-218-29h136M-176 44h110M-221 25h97M-149-62h96" fill="none"/></g>
+    <path d="M-126 35h252l28 26-9 15-262 3-25-14Z"/>
+    <path d="M-121 32h235l35 20v15l-261 6-27-16Z" fill="#afa4ee"/>
+    <rect x="-139" y="-47" width="288" height="107" rx="10" fill="#fdf9eb"/>
+    <g fill="#fff" stroke-width="3.4">
+      <path id="keys" d="M-125-33h25v18h-25Zm33 0h25v18h-25Zm33 0h25v18h-25Zm33 0h25v18h-25Zm33 0h25v18H7Zm33 0h25v18H40Zm33 0h25v18H73Zm33 0h28v18h-28Z"/>
+      <use href="#keys" y="29"/>
+      <path d="M-125 25h27v20h-27Zm35 0h25v20h-25Zm33 0H67v20H-57Zm132 0h24v20H75Zm32 0h27v20h-27Z" fill="#ffdc27"/>
+    </g>
+    <g transform="translate(66 -46) rotate(36)">
+      <circle cx="4" cy="6" r="58"/>
+      <circle r="58" fill="#fffdf8"/>
+      <path d="M-54 18Q-27 51 8 32 40 18 52-26A58 58 0 0 1-54 18" fill="url(#dots)" stroke="none"/>
+      <path d="M-38-43Q7 0-38 43M38-43Q-7 0 38 43" stroke-width="4" fill="none" stroke="#f24627"/>
+      <path d="M-39-27l12-8m-19 52 12 8m5-40 13-5m-9 21h15m-18 16 13 4m45-48-12-8m19 52-12 8m-5-40-13-5m9 21H10m18 16-13 4" stroke="#eb342d" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+  <path fill="none" stroke-width="4" d="M337 40l7-20m9 29 24-20m-13 35 31-5M85 220l-19 20m41-13-5 23"/>
+  <use href="#spark" transform="translate(105 65) rotate(-6) scale(1.2)" fill="#ffe736"/>
+  <use href="#spark" transform="translate(183 45) rotate(0) scale(0.62)" fill="#fff"/>
+  <use href="#spark" transform="translate(413 122) rotate(0) scale(1.2)" fill="#fff"/>
+  <use href="#spark" transform="translate(355 226) rotate(10) scale(0.82)" fill="#fff"/>
+  <use href="#spark" transform="translate(176 241) rotate(0) scale(0.4)" fill="#ffe736"/>
+</svg>

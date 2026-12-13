@@ -499,7 +499,7 @@
       border-top: 1px solid var(--line); padding-block: clamp(28px,3.25vw,64px);
     }
     .feature-title { grid-area: title; align-self: end; }
-    .role { font-size: clamp(12px, .97vw, 16px); line-height: 1.5; font-weight: 620; color: var(--accent); letter-spacing: .04em; }
+    .role { text-wrap: balance; font-size: clamp(12px, .97vw, 16px); line-height: 1.5; font-weight: 620; color: var(--accent); letter-spacing: .04em; }
     .feature h3 { font-size: clamp(42px,4.45vw,87px); line-height: 1.1; letter-spacing: -.058em; font-weight: 560; margin: 14px 0 .42em; }
     .feature h3 span { color: var(--accent); }
     .feature-title p { font-size: clamp(18px,1.47vw,27px); line-height: 1.7; font-weight: 580; text-wrap: balance; word-break: auto-phrase; }
@@ -558,6 +558,16 @@
     .community-link h3 { margin-block: 8px; font-size: clamp(23px,2.1vw,39px); font-weight: 570; letter-spacing: -.034em; }
     .community-link .caption p { max-width: 46em; margin-top: 0; }
     .community-link .go { grid-column: 3; }
+    .extra-bio summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      list-style: none; color: var(--body); cursor: pointer; min-height: 56px;
+      font-size: clamp(14px,1.1vw,17px); border-bottom: 1px solid var(--line);
+    }
+    .extra-bio summary::-webkit-details-marker { display: none; }
+    .extra-bio summary::after { content: "+"; color: var(--accent); font-size: 20px; }
+    .extra-bio[open] summary::after { content: "−"; }
+    .extra-bio summary:hover { color: var(--accent); }
+    .extra-bio dl { border-top: 0; }
     .email-row { display: flex; position: relative; align-items: center; gap: clamp(6px,1vw,20px); }
     #copy-email { display: grid; place-items: center; width: 44px; height: 44px; font-size: clamp(19px,1.6vw,28px); color: var(--quiet); border-radius: 6px; }
     #copy-email svg { width: 1em; height: 1em; color: inherit; }
@@ -917,7 +927,7 @@
       <h2 id="works-title">Works<span data-en="Projects &amp; activities">作品・活動</span></h2>
       <article class="feature" aria-labelledby="feature-title">
         <div class="feature-title">
-          <span class="role" data-en="Interactive science · Design &amp; development">科学シミュレーション　／　設計・実装</span>
+          <span class="role" data-en="Scientific visualization · Design &amp; development">科学シミュレーション　／　設計・実装</span>
           <h3 id="feature-title">Phenomena<span>.</span></h3>
           <p data-en="After one half-life, will exactly 64 of 128 nuclei remain?">半減期が過ぎたら、128個の原子核のうち必ず64個が残る？</p>
         </div>
@@ -1097,7 +1107,7 @@
         <div class="feature-body">
           <p data-en="I built four browser experiments about nuclei and radiation. Try a new trial and compare the count with the prediction.">原子核と放射線について、ブラウザで試せる4つの実験を作りました。「再試行」を押して、残った数と理論値を比べてみてください。</p>
           <div class="project-links">
-            <a href="https://shymohn99.github.io/nuclear-decay-lab/" class="primary-link"><span data-en="Open labs">4つの実験を見る</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://shymohn99.github.io/nuclear-decay-lab/#labs" class="primary-link"><span data-en="Open labs">4つの実験を見る</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://github.com/shymohn99/nuclear-decay-lab" class="text-link" target="_blank" rel="noopener noreferrer"><span data-en="Source code">ソースコード</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
@@ -1334,14 +1344,21 @@
             <a href="https://onlinemathcontest.com/users/Shymohn" target="_blank" rel="noopener noreferrer">OnlineMathContest<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <dl class="facts">
+        <div class="profile-fields">
+          <dl class="facts">
           <div><dt data-en="Nuclear physics">原子力物理</dt><dd data-en="Decay, nuclides, radiation">壊変・核種・放射線</dd></div>
           <div><dt data-en="Competitive math">競技数学</dt><dd data-en="Logic, probability, optimization">論理・確率・最適化</dd></div>
           <div><dt data-en="Programming">プログラミング</dt><dd data-en="C++ · Algorithms and implementation">C++・アルゴリズム・実装</dd></div>
           <div><dt data-en="Linguistics">言語学</dt><dd data-en="Japan and Asia Pacific Linguistics Olympiads">日本・アジア太平洋言語学オリンピック</dd></div>
-          <div><dt data-en="Membership">所属</dt><dd data-en="JAPAN MENSA member">JAPAN MENSA 会員</dd></div>
-          <div data-nosnippet><dt>WAIS-Ⅳ</dt><dd data-en="Full Scale IQ 145 (99.9th percentile)">全検査IQ 145（99.9パーセンタイル）</dd></div>
-        </dl>
+          </dl>
+          <details class="extra-bio">
+            <summary data-en="Additional profile details">その他のプロフィール</summary>
+            <dl class="facts">
+              <div><dt data-en="Membership">所属</dt><dd data-en="JAPAN MENSA member">JAPAN MENSA 会員</dd></div>
+              <div data-nosnippet><dt>WAIS-Ⅳ</dt><dd data-en="Full Scale IQ 145 (99.9th percentile)">全検査IQ 145（99.9パーセンタイル）</dd></div>
+            </dl>
+          </details>
+        </div>
       </div>
     </section>
 

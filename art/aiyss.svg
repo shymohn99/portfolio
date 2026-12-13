@@ -1,25 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" fill="#101010" stroke="#101010" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440">
   <defs>
-    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.65" stroke="none"/><circle cx="6" cy="6" r="1.65" stroke="none"/>
-    </pattern>
-    <path id="spark" d="M0-25Q3-3 21 0Q3 3 0 25Q-3 3-21 0Q-3-3 0-25Z" stroke-width="3"/>
-  </defs>
-  <path d="M0 0H720V320H0Z" fill="#e4eaff" stroke="none"/>
-  <path d="M0 0h720v320H0Z" fill="url(#dots)" opacity=".09" stroke="none"/>
-  <g stroke="none" transform="translate(360 160)">
-    <path d="M-230-20Q-290-225-67-114T223 45Q241 221 19 101T-230-20" fill="#4361ef"/>
-    <path d="M-230-20Q-290-225-67-114T223 45Q241 221 19 101T-230-20" fill="#4260f2" transform="scale(-1 1)"/>
-    <g fill="none" stroke="#4361ef" stroke-width="4">
-      <path d="M-400 47q78 151 159 28T-61 5M400-47Q322-198 241-75T61-5"/>
-      <circle cx="-310" cy="120" r="12" fill="#fff12c"/><circle cx="310" cy="-120" r="12" fill="#fff12c"/>
+    <linearGradient id="paper" x2=".18" y2="1">
+      <stop stop-color="#a6caff"/>
+      <stop offset=".5" stop-color="#eff7ff"/>
+      <stop offset="1" stop-color="#c5ddff"/>
+    </linearGradient>
+    <linearGradient id="blue">
+      <stop stop-color="#1771e4"/>
+      <stop offset=".5" stop-color="#82bbff"/>
+      <stop offset="1" stop-color="#1645c3"/>
+    </linearGradient>
+    <path id="thread" fill="none" stroke="url(#blue)" stroke-width="1.2"
+          d="M-132 24C132 -70 246 375 500 144S741 11 988 177"/>
+    <g id="wave">
+      <use href="#thread"/>
+      <use href="#thread" transform="rotate(1 500 156) translate(0 -2.5)"/>
+      <use href="#thread" transform="rotate(2 500 156) translate(0 -5)"/>
+      <use href="#thread" transform="rotate(3 500 156) translate(0 -7.5)"/>
+      <use href="#thread" transform="rotate(4 500 156) translate(0 -10)"/>
+      <use href="#thread" transform="rotate(5 500 156) translate(0 -12.5)"/>
     </g>
-    <text x="0" y="45" font-family="Arial, sans-serif" font-weight="900" font-size="134" text-anchor="middle" fill="#fff" stroke="#fff" stroke-width="5" letter-spacing="-6">AIYSS</text>
-  </g>
-  <use href="#spark" transform="translate(109 76) rotate(10) scale(1.14)" fill="#ffea38"/>
-  <use href="#spark" transform="translate(605 234) rotate(-10) scale(1.18)" fill="#ffea38"/>
-  <use href="#spark" transform="translate(641 165) rotate(0) scale(0.55)" fill="#fff"/>
-  <use href="#spark" transform="translate(75 158) rotate(0) scale(0.6)" fill="#fff"/>
-  <use href="#spark" transform="translate(372 44) rotate(0) scale(0.65)" fill="#fff"/>
-  <use href="#spark" transform="translate(372 272) rotate(0) scale(0.65)" fill="#fff"/>
+    <g id="band">
+      <use href="#wave"/>
+      <use href="#wave" transform="rotate(6 500 156) translate(0 -15)"/>
+      <use href="#wave" transform="rotate(12 500 156) translate(0 -30)"/>
+      <use href="#wave" transform="rotate(18 500 156) translate(0 -45)"/>
+      <use href="#wave" transform="rotate(24 500 156) translate(0 -60)"/>
+      <use href="#wave" transform="rotate(30 500 156) translate(0 -75)"/>
+      <use href="#wave" transform="rotate(36 500 156) translate(0 -90)"/>
+    </g>
+  </defs>
+  <rect width="840" height="440" fill="url(#paper)"/>
+  <use href="#band" transform="translate(-36 -66)"/>
+  <use href="#band" transform="translate(876 506) rotate(180)"/>
+  <text x="420" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="99" font-weight="bold" letter-spacing="-6" fill="#0c3496">AIYSS</text>
 </svg>

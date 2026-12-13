@@ -1,10 +1,8 @@
 'use strict';
 
 const root = document.documentElement;
-const gallery = document.querySelector('.gallery');
-const entries = [...gallery.children];
+const entries = document.querySelectorAll('.records li');
 const filters = document.querySelectorAll('[data-filter]');
-const layouts = document.querySelectorAll('[data-view]');
 const languages = document.querySelectorAll('[data-lang]');
 const theme = document.querySelector('.theme');
 const menu = document.querySelector('.menu');
@@ -26,7 +24,7 @@ function select(buttons, selected) {
 }
 
 function updateCount() {
-  const count = entries.filter(item => !item.hidden).length;
+  const count = [...entries].filter(item => !item.hidden).length;
   document.querySelector('#result-count').textContent = root.lang === 'en'
     ? count + (count === 1 ? ' entry' : ' entries')
     : '実績 ' + count + '件';
@@ -41,18 +39,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   updateCount();
 }));
 
-function setLayout(layout) {
-  gallery.dataset.layout = layout;
-  select(layouts, document.querySelector('[data-view="' + layout + '"]'));
-}
-
-setLayout(readPreference('layout') === 'list' ? 'list' : 'grid');
-layouts.forEach(button => button.addEventListener('click', () => {
-  setLayout(button.dataset.view);
-  savePreference('layout', button.dataset.view);
-}));
-
-// The HTML contains the default Japanese text, including the entire gallery.
+// Capture the original Japanese text before switching languages.
 const copy = [...document.querySelectorAll('[data-en], [data-en-label]')].map(el => {
   const label = el.hasAttribute('data-en-label');
   return {
@@ -119,7 +106,8 @@ document.addEventListener('keydown', event => {
 header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
-matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
+matchMedia('(max-width: 760px), (max-width: 1080px) and (orientation: portrait)')
+  .addEventListener('change', () => setMenu(false));
 
 header.classList.add('interactive');
-document.querySelectorAll('.languages, .theme, .menu, .filters, .views').forEach(el => el.hidden = false);
+document.querySelectorAll('.languages, .theme, .menu, .filters').forEach(el => el.hidden = false);

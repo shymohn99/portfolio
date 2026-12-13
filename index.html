@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,121 +55,151 @@
   }
   </script>
   <script>
-    // Apply the saved palette before the first paint.
-    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try {
-      const theme = localStorage.getItem('shymohn-portfolio-theme');
-      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      if (localStorage.getItem('shymohn-portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
     } catch {}
   </script>
+  <link rel="preload" href="./fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
+  <script src="./field.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#achievements" data-en="Skip to achievements">実績へスキップ</a>
   <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24">
-      <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.8"/>
     </symbol>
-    <symbol id="atom" viewBox="-22 -22 44 44">
-      <g fill="none" stroke="currentColor" stroke-width="2.6">
+    <symbol id="arrow-right" viewBox="0 0 24 24">
+      <path d="M2 12h20M13 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.9" transform="translate(24 24) rotate(-18)">
+        <ellipse cx="0" cy="-6.4" rx="10" ry="15"/>
+        <ellipse cx="0" cy="-6.4" rx="10" ry="15" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-6.4" rx="10" ry="15" transform="rotate(240)"/>
+      </g>
+    </symbol>
+    <symbol id="science" viewBox="-22 -22 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="2">
         <ellipse rx="20" ry="7" transform="rotate(-15)"/>
         <ellipse rx="20" ry="7" transform="rotate(45)"/>
         <ellipse rx="20" ry="7" transform="rotate(105)"/>
       </g>
-      <circle r="3.6" fill="currentColor"/>
+      <circle r="3" fill="currentColor"/>
     </symbol>
-    <symbol id="burst" viewBox="0 0 40 40">
-      <path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86" fill="none" stroke="currentColor" stroke-width="6.4"/>
+    <symbol id="programming" viewBox="0 0 24 24">
+      <path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="linguistics" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/>
+        <path d="M2 12h20M4 7q8 3 16 0M4 17q8-3 16 0"/>
+      </g>
+    </symbol>
+    <symbol id="research" viewBox="0 0 24 24">
+      <path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="email" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+        <rect x="1.8" y="4.5" width="20.4" height="15" rx="2"/>
+        <path d="m2.5 6 9.5 7 9.5-7"/>
+      </g>
+    </symbol>
+    <symbol id="x-icon" viewBox="0 0 24 24">
+      <path d="M2 2h6.5L22 22h-6.5ZM21 2l-7.65 8.85M10.7 13.4 2.6 22" fill="none" stroke-width="1.8" stroke="currentColor"/>
+    </symbol>
+    <symbol id="github-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.34-3.85-1.34-.52-1.33-1.27-1.68-1.27-1.68-1.05-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.95.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.3-.52-1.46.12-3.04 0 0 .96-.31 3.16 1.17A11.2 11.2 0 0 1 12 6.38c.98 0 1.96.14 2.88.38 2.19-1.48 3.15-1.17 3.15-1.17.64 1.58.24 2.74.12 3.04.75.8 1.19 1.83 1.19 3.08 0 4.42-2.69 5.38-5.25 5.67.42.36.79 1.06.79 2.14v3.13c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
     </symbol>
   </svg>
 
-  <header class="masthead wrap">
-    <a class="identity" href="#top">
-      <svg aria-hidden="true"><use href="#atom"/></svg>
-      <span>霜崎 洸我</span>
-      <span class="latin">Koga Shimosaki</span>
-    </a>
-    <nav id="nav" aria-label="メインメニュー" data-en-label="Main navigation">
-      <a href="#achievements" data-en="Achievements">実績</a>
-      <a href="#works" data-en="Works">作品・活動</a>
-      <a href="#profile" data-en="Profile">プロフィール</a>
-      <a href="#contact" class="mobile-contact" data-en="Contact">お問い合わせ</a>
-    </nav>
-    <div class="tools">
-      <div class="languages" role="group" aria-label="表示言語" data-en-label="Language" hidden>
-        <button type="button" data-lang="ja" aria-label="日本語" aria-pressed="true">JP</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+  <header class="masthead">
+    <div class="bar wrap">
+      <a class="identity" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Shymohn</a>
+      <nav id="nav" aria-label="メインメニュー" data-en-label="Main navigation">
+        <a href="#achievements">Achievements</a>
+        <a href="#works">Works</a>
+        <a href="#profile">Profile</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <div class="languages" role="group" aria-label="表示言語" data-en-label="Language" hidden>
+          <button type="button" data-lang="ja" aria-label="日本語" aria-pressed="true">JP</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme" aria-label="ダークモード" data-en-label="Dark mode" aria-pressed="true" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+            <path class="moon" d="M20.65 14.55a9.2 9.2 0 0 1-11.2-11.2 9 9 0 1 0 11.2 11.2Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.7 1.7m12.6 12.6L20 20M4 20l1.7-1.7M18.3 5.7 20 4"/></g>
+          </svg>
+        </button>
+        <button type="button" class="menu" aria-label="メニュー" data-en-label="Menu" aria-expanded="false" aria-controls="nav" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22"/><path d="M1 16h22"/></svg>
+        </button>
       </div>
-      <button type="button" class="theme" aria-label="ダークモード" data-en-label="Dark mode" aria-pressed="false" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-          <path class="moon" d="M20.65 14.55a9.2 9.2 0 0 1-11.2-11.2 9 9 0 1 0 11.2 11.2Z"/>
-          <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.7 1.7m12.6 12.6L20 20M4 20l1.7-1.7M18.3 5.7 20 4"/></g>
-        </svg>
-      </button>
-      <a class="contact-link" href="#contact">Contact <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <button type="button" class="menu" aria-label="メニュー" data-en-label="Menu" aria-expanded="false" aria-controls="nav" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path d="M1 8h22"/><path d="M1 16h22"/></svg>
-      </button>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="hero">
-      <h1>
-        <span class="sr-only">Shymohn</span>
-        <svg class="wordmark" aria-hidden="true" viewBox="0 0 787 112" fill="currentColor">
-          <path d="M99 36H64C63.3 29 58 26 49 26C42 26 38 28 38 32C38 36 43 37 62 41C89 46 101 56 101 75C101 98 81 112 51 112C19 112 1 99 0 73H36C37 81 43 85 53 85C61 85 65 83 65 79C65 74 59 73 40 69C13 63 2 54 2 36C2 14 20 0 50 0C80 0 97.5 12 99 36Z"/>
-          <path id="letter-h" d="M104 2h36v37h31V2h36v108h-36V71h-31v39h-36z"/>
-          <path d="M209 2h40l17 37 17-37h39l-39 71v37h-35V73z"/>
-          <path d="M324 2h43l19.5 49L406 2h43v108h-34V57l-19 53h-19l-19-53v53h-34z"/>
-          <g transform="translate(509 56)">
-            <g class="smile">
-              <ellipse rx="57.5" ry="56"/>
-              <g fill="var(--paper)">
-                <ellipse cx="-14" cy="-12" rx="5.8" ry="12"/>
-                <ellipse cx="14" cy="-12" rx="5.8" ry="12"/>
-                <path d="M-33 6Q0 54 33 6Q29 37 0 37T-33 6"/>
-              </g>
-            </g>
-          </g>
-          <use href="#letter-h" x="465"/>
-          <path d="M677 2h34l41 54V2h35v108h-34l-41-53v53h-35z"/>
-        </svg>
-      </h1>
-      <p><span data-en="A high school student exploring nuclear physics,">原子力物理、競技プログラミング、</span><span data-en=" competitive programming, and linguistics.">言語学に取り組む高校生。</span></p>
-    </div>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="stage wrap">
+        <div class="art" aria-hidden="true">
+          <canvas id="field" width="900" height="900"></canvas>
+          <svg class="still"><use href="#mark"/></svg>
+        </div>
+        <div class="intro">
+          <p class="signature" lang="ja">霜崎 洸我</p>
+          <h1 id="name" lang="en">Koga <br>Shimosaki<span aria-hidden="true">.</span></h1>
+          <div class="lead">
+            <p data-en="High school student exploring nuclear physics, competitive programming and linguistics.">原子力物理、競技プログラミング、言語学に取り組む高校生。</p>
+            <p data-en="INSO 2026 gold medalist, ranked 8th worldwide.">国際原子力科学オリンピック2026 金メダル・世界8位。</p>
+          </div>
+          <div class="quick">
+            <a href="https://github.com/shymohn99" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#github-icon"/></svg></a>
+            <a href="https://x.com/Shymohn" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="#x-icon"/></svg></a>
+            <a href="mailto:shymohn.contact@gmail.com" aria-label="メールを送る" data-en-label="Send email"><svg aria-hidden="true"><use href="#email"/></svg></a>
+          </div>
+        </div>
+        <div class="baseline">
+          <a class="scroll" href="#achievements"><svg aria-hidden="true" viewBox="0 0 16 30"><path d="M8 0v28m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Scroll</a>
+          <div class="art-controls" role="group" aria-label="軌道アニメーション" data-en-label="Artwork controls" hidden>
+            <output>01 / Orbital</output>
+            <button class="prev" type="button" aria-label="前の図形" data-en-label="Previous figure"><svg aria-hidden="true"><use href="#arrow-right"/></svg></button>
+            <button class="next" type="button" aria-label="次の図形" data-en-label="Next figure"><svg aria-hidden="true"><use href="#arrow-right"/></svg></button>
+            <button class="pause" type="button" aria-label="アニメーションの一時停止" data-en-label="Pause animation" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 18 18">
+                <path class="bars" stroke="currentColor" stroke-width="2.5" d="M6 2.5v13M12 2.5v13"/>
+                <path class="play" fill="currentColor" d="M4 2v14l12-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section id="achievements" aria-labelledby="achievements-title">
+    <section id="achievements" class="wrap chapter" aria-labelledby="achievements-title">
       <div class="toolbar">
-        <h2 id="achievements-title" data-en="Achievements">実績</h2>
-        <div class="filters" role="group" aria-label="実績の絞り込み" data-en-label="Filter achievements" hidden>
+        <h2 id="achievements-title">Achievements<span data-en="Awards &amp; research">実績</span></h2>
+        <div class="filters" role="group" aria-label="分野で絞り込む" data-en-label="Filter by field" hidden>
           <button type="button" data-filter="all" aria-pressed="true" data-en="All">すべて</button>
           <button type="button" data-filter="science" aria-pressed="false" data-en="Science">科学</button>
           <button type="button" data-filter="programming" aria-pressed="false" data-en="Programming">プログラミング</button>
           <button type="button" data-filter="linguistics" aria-pressed="false" data-en="Linguistics">言語学</button>
           <button type="button" data-filter="research" aria-pressed="false" data-en="Research">研究</button>
         </div>
-        <div class="views" role="group" aria-label="表示形式" data-en-label="Layout" hidden>
-          <button type="button" data-view="grid" aria-label="グリッド表示" data-en-label="Grid view" aria-pressed="true">
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7.6" height="7.6" rx="1"/><rect x="11.4" y="1" width="7.6" height="7.6" rx="1"/><rect x="1" y="11.4" width="7.6" height="7.6" rx="1"/><rect x="11.4" y="11.4" width="7.6" height="7.6" rx="1"/></svg>
-          </button>
-          <button type="button" data-view="list" aria-label="リスト表示" data-en-label="List view" aria-pressed="false">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M1 3.5h18M1 10h18M1 16.5h18"/></svg>
-          </button>
-        </div>
       </div>
-      <p class="sr-only" role="status" id="result-count"></p>
-      <ul class="gallery" data-layout="grid">
+      <p id="result-count" class="sr-only" role="status"></p>
+      <ul class="records">
         <li data-category="science">
-          <a class="card" href="https://inso.mawhiba.sa/en/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/inso.svg" width="480" height="280" alt="">
-            </div>
+          <a class="record" href="https://inso.mawhiba.sa/en/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#science"/></svg><span data-en="Science">科学</span></span>
             <div class="caption">
               <h3 data-en="International Nuclear Science Olympiad">国際原子力科学オリンピック</h3>
-              <p data-en="INSO 2026 · Team Japan">INSO 2026　日本代表</p>
+              <p data-en="INSO 2026 · Team Japan · Saudi Arabia">INSO 2026　日本代表・サウジアラビア大会</p>
             </div>
             <div class="results">
               <span data-en="Gold medal">金メダル</span>
@@ -180,26 +210,22 @@
           </a>
         </li>
         <li data-category="programming">
-          <a class="card" href="https://news.mynavi.jp/techplus/lp/2026/enterprise/decc_2026/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/decc.svg" width="480" height="280" alt="">
-            </div>
+          <a class="record" href="https://news.mynavi.jp/techplus/lp/2026/enterprise/decc_2026/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#programming"/></svg><span data-en="Programming">プログラミング</span></span>
             <div class="caption">
-              <h3>DECC 2026</h3>
-              <p>DISCO Equipment Coding Contest</p>
+              <h3>DISCO Equipment Coding Contest</h3>
+              <p data-en="DECC 2026 · Finals">DECC 2026　本戦</p>
             </div>
             <div class="results">
-              <span data-en="Finals · 60th place">本戦 60位</span>
+              <span data-en="60th place">60位</span>
             </div>
             <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
             <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
           </a>
         </li>
         <li data-category="linguistics">
-          <a class="card" href="https://iolingjapan.org/record-jol/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/jol.svg" width="480" height="280" alt="">
-            </div>
+          <a class="record" href="https://iolingjapan.org/record-jol/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#linguistics"/></svg><span data-en="Linguistics">言語学</span></span>
             <div class="caption">
               <h3 data-en="Japan Linguistics Olympiad">日本言語学オリンピック</h3>
               <p>JOL 2026</p>
@@ -212,11 +238,25 @@
             <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
           </a>
         </li>
-        <li data-category="research">
-          <a class="card" href="https://www.nii.ac.jp/tatsujin/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/tatsujin.svg" width="480" height="280" alt="" loading="lazy">
+        <li data-category="programming">
+          <a class="record" href="https://atcoder.jp/contests/ajl" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#programming"/></svg><span data-en="Programming">プログラミング</span></span>
+            <div class="caption">
+              <h3>AtCoder Junior League</h3>
+              <p data-en="Heuristic division">Heuristic部門</p>
             </div>
+            <div class="results seasons">
+              <span data-en="2025 Winter · Grade 10 · Runner-up">2025 Winter　高1 準優勝</span>
+              <span data-en="2026 Summer · Grade 11 · 3rd place">2026 Summer　高2 3位</span>
+              <span data-en="School ranking · 5th place">学校ランキング 5位</span>
+            </div>
+            <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
+          </a>
+        </li>
+        <li data-category="research">
+          <a class="record" href="https://www.nii.ac.jp/tatsujin/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#research"/></svg><span data-en="Research">研究</span></span>
             <div class="caption">
               <h3 data-en="Experts in Information Science Program">情報科学の達人</h3>
               <p data-en="National Institute of Informatics · 7th cohort">国立情報学研究所　第7期生</p>
@@ -228,11 +268,23 @@
             <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
           </a>
         </li>
-        <li data-category="linguistics">
-          <a class="card" href="https://aplo.asia/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/aplo.svg" width="480" height="280" alt="" loading="lazy">
+        <li data-category="research">
+          <a class="record" href="https://www.nnn.ed.jp/attractiveness/extracurricular/club/kenkyubu/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#research"/></svg><span data-en="Research">研究</span></span>
+            <div class="caption">
+              <h3 data-en="N High School Research Club">N高研究部</h3>
+              <p data-en="Research">研究活動</p>
             </div>
+            <div class="results">
+              <span data-en="Selected">採択</span>
+            </div>
+            <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
+          </a>
+        </li>
+        <li data-category="linguistics">
+          <a class="record" href="https://aplo.asia/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#linguistics"/></svg><span data-en="Linguistics">言語学</span></span>
             <div class="caption">
               <h3 data-en="Asia Pacific Linguistics Olympiad">アジア太平洋言語学オリンピック</h3>
               <p>APLO</p>
@@ -245,10 +297,8 @@
           </a>
         </li>
         <li data-category="programming">
-          <a class="card" href="https://pckoshien.u-aizu.ac.jp/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/koshien.svg" width="480" height="280" alt="" loading="lazy">
-            </div>
+          <a class="record" href="https://pckoshien.u-aizu.ac.jp/" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#programming"/></svg><span data-en="Programming">プログラミング</span></span>
             <div class="caption">
               <h3 data-en="PC Koshien">パソコン甲子園</h3>
               <p data-en="Programming division">プログラミング部門</p>
@@ -261,10 +311,8 @@
           </a>
         </li>
         <li data-category="science">
-          <a class="card" href="https://www.pref.hiroshima.lg.jp/uploaded/attachment/649053.pdf" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/hiroshima.svg" width="480" height="280" alt="" loading="lazy">
-            </div>
+          <a class="record" href="https://www.pref.hiroshima.lg.jp/uploaded/attachment/649053.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="discipline"><svg aria-hidden="true"><use href="#science"/></svg><span data-en="Science">科学</span></span>
             <div class="caption">
               <h3 data-en="Hiroshima Prefectural Science Olympiad">広島県科学オリンピック</h3>
               <p data-en="2025 school year">令和7年度</p>
@@ -274,81 +322,46 @@
               <span data-en="1st in written exam">筆記1位</span>
               <span data-en="2nd in practical exam">実技2位</span>
             </div>
-            <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
-            <span class="file-type">PDF</span>
+            <span class="go">PDF <svg aria-hidden="true"><use href="#arrow"/></svg></span>
             <span class="sr-only" data-en="Opens the event guide in a new tab">実施要項を新しいタブで開く</span>
-          </a>
-        </li>
-        <li data-category="programming">
-          <a class="card" href="https://atcoder.jp/contests/ajl" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/ajl.svg" width="480" height="280" alt="" loading="lazy">
-            </div>
-            <div class="caption">
-              <h3>AtCoder Junior League</h3>
-              <p data-en="Heuristic division">Heuristic部門</p>
-            </div>
-            <div class="results">
-              <span data-en="2025 Winter · Grade 10 · Runner-up">2025 Winter　高1 準優勝</span>
-              <span data-en="2026 Summer · Grade 11 · 3rd place">2026 Summer　高2 3位</span>
-              <span data-en="School ranking · 5th place">学校ランキング 5位</span>
-            </div>
-            <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
-            <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
-          </a>
-        </li>
-        <li data-category="research">
-          <a class="card" href="https://www.nnn.ed.jp/attractiveness/extracurricular/club/kenkyubu/" target="_blank" rel="noopener noreferrer">
-            <div class="poster">
-              <img src="./art/research.svg" width="480" height="280" alt="" loading="lazy">
-            </div>
-            <div class="caption">
-              <h3 data-en="N High School Research Club">N高研究部</h3>
-              <p data-en="Research">研究活動</p>
-            </div>
-            <div class="results">
-              <span data-en="Selected">採択</span>
-            </div>
-            <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
-            <span class="sr-only" data-en="Opens the official site in a new tab">公式サイトを新しいタブで開く</span>
           </a>
         </li>
       </ul>
     </section>
 
-    <section class="chapter" id="works" aria-labelledby="works-title">
-      <h2 id="works-title"><svg aria-hidden="true"><use href="#burst"/></svg>Works<span data-en="Projects &amp; activities">作品・活動</span></h2>
+    <section class="wrap chapter" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">Works<span data-en="Projects &amp; activities">作品・活動</span></h2>
       <div class="works">
         <a class="project" href="https://shymohn99.github.io/nuclear-decay-lab/" target="_blank" rel="noopener noreferrer">
           <div class="poster">
-            <img src="./art/phenomena.svg" width="720" height="320" alt="" loading="lazy">
+            <img src="./art/phenomena.svg" width="840" height="440" alt="" loading="lazy">
           </div>
           <div class="caption">
             <h3 data-en="Nuclear decay simulator">放射壊変シミュレーター</h3>
-            <p data-en="Watch individual nuclei decay and explore how half-life shapes the curve.">原子核が一つずつ崩壊する様子を観察し、半減期と残った原子核の数の関係を確かめられます。</p>
+            <p data-en="Watch individual nuclei decay and explore how half-life shapes the curve.">原子核が一つずつ崩壊する様子を観察し、半減期と原子核の数の関係を確かめられます。</p>
           </div>
           <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
         <a class="project" href="https://aiyss.org/" target="_blank" rel="noopener noreferrer">
           <div class="poster">
-            <img src="./art/aiyss.svg" width="720" height="320" alt="" loading="lazy">
+            <img src="./art/aiyss.svg" width="840" height="440" alt="" loading="lazy">
           </div>
           <div class="caption">
             <h3 data-en="AIYSS Co-Representative">AIYSS 共同代表</h3>
-            <p data-en="AIYSS connects middle and high school students with peers and opportunities to work on real projects.">青少年科学者社会接続推進協会。技術を持つ中高生が、仕事や仲間と出会える場をつくっています。</p>
+            <p data-en="AIYSS connects middle and high school students with peers and opportunities to work on real projects.">青少年科学者社会接続推進協会で、技術を持つ中高生が仕事や仲間と出会える場をつくっています。</p>
           </div>
           <span class="go"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       </div>
     </section>
 
-    <section class="chapter" id="profile" aria-labelledby="profile-title">
-      <h2 id="profile-title"><svg aria-hidden="true"><use href="#burst"/></svg>Profile<span data-en="About me">プロフィール</span></h2>
+    <section class="wrap chapter" id="profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile<span data-en="About me">プロフィール</span></h2>
       <div class="profile-sheet">
         <div class="bio">
           <h3 data-en="Koga Shimosaki">霜崎 洸我</h3>
           <p class="alias" data-en="霜崎 洸我　/　@Shymohn">Koga Shimosaki　/　@Shymohn</p>
-          <p data-en="I represented Japan at the 2026 International Nuclear Science Olympiad in Saudi Arabia, winning a gold medal and placing eighth worldwide.">サウジアラビアで開催された国際原子力科学オリンピック2026に日本代表として出場し、世界8位で金メダルを獲得しました。</p>
+          <p data-en="I represented Japan at the 2026 International Nuclear Science Olympiad in Saudi Arabia, winning a gold medal and placing eighth worldwide. In competitive programming, I focus on heuristic optimization in C++.">国際原子力科学オリンピック2026のサウジアラビア大会に日本代表として出場し、世界8位で金メダルを獲得しました。競技プログラミングでは、C++でヒューリスティック最適化に取り組んでいます。</p>
           <div class="socials">
             <a href="https://github.com/shymohn99" target="_blank" rel="noopener noreferrer">GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="https://x.com/Shymohn" target="_blank" rel="noopener noreferrer">X<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -361,14 +374,15 @@
           <div><dt data-en="Nuclear physics">原子力物理</dt><dd data-en="Decay, nuclides, radiation">壊変・核種・放射線</dd></div>
           <div><dt data-en="Competitive math">競技数学</dt><dd data-en="Logic, probability, optimization">論理・確率・最適化</dd></div>
           <div><dt data-en="Programming">プログラミング</dt><dd data-en="C++ · Algorithms and implementation">C++・アルゴリズム・実装</dd></div>
+          <div><dt data-en="Linguistics">言語学</dt><dd data-en="Japan and Asia Pacific Linguistics Olympiads">日本・アジア太平洋言語学オリンピック</dd></div>
           <div><dt data-en="Membership">所属</dt><dd data-en="JAPAN MENSA member">JAPAN MENSA 会員</dd></div>
           <div data-nosnippet><dt>WAIS-Ⅳ</dt><dd data-en="Full Scale IQ 145 (99.9th percentile)">全検査IQ 145（99.9パーセンタイル）</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="chapter contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title"><svg aria-hidden="true"><use href="#burst"/></svg>Contact<span data-en="Get in touch">お問い合わせ</span></h2>
+    <section class="wrap chapter contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact<span data-en="Get in touch">お問い合わせ</span></h2>
       <p data-en="For questions about my work or ideas for research and collaboration, reach me by email or on X.">作品へのご質問や、共同制作・研究のご相談は、メールまたはXでお気軽にご連絡ください。</p>
       <div class="channels">
         <a href="mailto:shymohn.contact@gmail.com">shymohn.contact@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>

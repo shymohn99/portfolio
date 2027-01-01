@@ -389,18 +389,18 @@
     }
     #roles-title { font-size: 14px; font-weight: 600; color: var(--quiet); margin-bottom: .3em; }
     .affiliations { display: grid; gap: 2px; }
-    .affiliations a {
-      display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+    .affiliations li > * {
+      display: grid; grid-template-columns: 1fr auto .88em; align-items: center;
       gap: .8em; min-height: 42px; padding-block: .45em; font-size: clamp(14px,1.08vw,17px);
       line-height: 1.6; font-weight: 620; border-bottom: 1px solid var(--line);
     }
-    .affiliations a > span:first-child { text-wrap: balance; }
-    .affiliations a > span:first-child > span { display: inline-block; }
-    .affiliations a > span:nth-child(2) { color: var(--body); font-size: .94em; font-weight: 500; }
+    .affiliations li > * > span:first-child { text-wrap: balance; }
+    .affiliations li > * > span:first-child > span { display: inline-block; }
+    .affiliations li > * > span:nth-child(2) { color: var(--body); font-size: .94em; font-weight: 500; }
     .affiliations a:hover { color: var(--accent); }
     @media screen and (max-width: 600px), screen and (min-width: 761px) and (max-width: 1120px) {
-      html:lang(en) .affiliations a { grid-template-columns: 1fr auto; gap: 3px 12px; padding-block: .65em; }
-      html:lang(en) .affiliations a > span:nth-child(2) { grid-column: 1; color: var(--quiet); }
+      html:lang(en) .affiliations li > * { grid-template-columns: 1fr auto; gap: 3px 12px; padding-block: .65em; }
+      html:lang(en) .affiliations li > * > span:nth-child(2) { grid-column: 1; color: var(--quiet); }
       html:lang(en) .affiliations svg { grid-column: 2; grid-row: 1 / 3; }
     }
     .extra-bio summary {
@@ -611,87 +611,6 @@
       .share { gap: 0 10px; }
       .filters button { padding-inline: .5em; }
     }
-
-    .handout { display: none; }
-    @page { size: A4; margin: 12mm 16mm; }
-    @media print {
-      :root, :root[data-theme="dark"] {
-        color-scheme: light;
-        --jp: "Yu Gothic", Meiryo, "Hiragino Kaku Gothic ProN", sans-serif;
-        font-family: Arial, var(--jp);
-        --ink: #0d1630;
-        --accent: #1749cc;
-        --body: #263653;
-        --quiet: #455874;
-        --gold: #a17c32;
-        --line: #c1cede;
-        --bg: white;
-        background: white;
-        print-color-adjust: exact;
-      }
-      header.masthead, #contact, footer.wrap, .hero-links, .hero::before,
-      #profile-title, .bio > :not(.roles), .profile-fields, .records .selection,
-      .filters, .discipline, .toolbar small, #works h2 small, .records .inso { display: none; }
-      .wrap { width: 100%; }
-      .stage { grid-template-columns: 60% 40%; }
-      .hero { background: white; }
-      .eyebrow { font-size: 9pt; }
-      h1 { margin: 3mm 0 5mm; }
-      h1 [lang="ja"] { font-size: 36pt; }
-      h1 [lang="en"] { font-size: 15pt; }
-      html:lang(en) h1 [lang="en"] { font-size: 30pt; }
-      html:lang(en) h1 [lang="ja"] { font-size: 12pt; }
-      .visual, html:lang(en) .visual { position: relative; inset: auto; width: auto; height: auto; min-height: 0; margin: 0; aspect-ratio: auto; }
-      .art { width: 87%; top: 50%; left: 50%; }
-      :root[data-theme="dark"] .art, :root[data-theme="dark"] .still { filter: none; mix-blend-mode: multiply; }
-      .medal { gap: 3mm; }
-      .prize { width: 14mm; }
-      .medal p { font-size: 10pt; }
-      .placing { margin-top: 1mm; gap: 1mm 3mm; }
-      .placing strong { font-size: 13pt; }
-      .placing span { font-size: 9pt; }
-      .chapter { padding-top: 3.1mm; }
-      h2 { font-size: 15pt; }
-      .toolbar, #works h2 { margin: 0 0 2mm; }
-      .intro { padding: 2mm 0 2.5mm; }
-      .coverage { margin-top: 2mm; gap: 0 4mm; }
-      .coverage .text-link { font-size: 8pt; min-height: 0; }
-      .coverage svg { display: none; }
-      .topics { grid-template-columns: 1fr 1fr; }
-      .topic { padding: 2.2mm 3mm 2.2mm 0; }
-      .topic + .topic { padding-inline: 4mm 0; border: none; border-left: 1px solid var(--line); }
-      .topic h3 { font-size: 11pt; color: var(--accent); }
-      .topic p, .handout p { font-size: 9.5pt; line-height: 1.5; }
-      .topic p { margin: 1.2mm 0 0; }
-
-      .reference { margin-top: 1.3mm; min-height: 0; font-size: 8pt; }
-      .reference svg, .affiliations svg { display: none; }
-      /* Selections listed as affiliations below appear only once in the handout. */
-      .records li:not(.inso, .selection) { display: block !important; }
-      .profile-sheet { display: block; }
-      #roles-title { color: var(--ink); font-size: 14pt; margin: 0 0 2mm; }
-      .affiliations { gap: 0; border-top: 1px solid var(--line); }
-      .affiliations a {
-        grid-template-columns: 1fr auto; min-height: 0; padding: 1.3mm 0;
-        line-height: 1.35; font-size: 9.5pt; border: 0;
-      }
-      .affiliations li + li { border-top: 1px solid var(--line); }
-      .affiliations a > span:nth-child(2) { font-size: 9.5pt; }
-      .record { grid-template-columns: 1.32fr 1fr; gap: 3mm; padding: 1.5mm 0; align-items: center; }
-      .record .caption { grid-column: 1; }
-      .record h3, .results { font-size: 9.5pt; line-height: 1.35; }
-      .record p { font-size: 8pt; line-height: 1.3; margin: .4mm 0 0; }
-      .results { grid-column: 2; gap: 1mm 2mm; justify-content: end; text-align: right; }
-      .seasons { align-items: flex-end; font-size: 8.6pt; }
-      .handout { display: block; }
-      .print-contact h2 { font-size: 14pt; }
-      .print-contact { display: flex; margin-top: 2mm; border-top: 1.2pt solid var(--ink); padding-top: 2mm; break-inside: avoid; align-items: center; justify-content: space-between; }
-      .print-contact h2 { margin: 0 0 2mm; }
-      .print-contact a { display: block; font-size: 10pt; color: var(--accent); font-weight: 650; margin-top: 1mm; }
-      .print-contact svg { width: 28mm; height: 28mm; }
-      html:lang(ja) .print-contact [lang="en"], html:lang(en) .print-contact [lang="ja"] { display: none; }
-    }
-
   </style>
 </head>
 <body id="top">
@@ -891,7 +810,7 @@
             </div>
           </div>
         </li>
-        <li data-category="research" class="selection">
+        <li data-category="research">
           <div class="record">
             <span class="discipline"><svg aria-hidden="true"><use href="#research"/></svg><span data-en="Research">研究</span></span>
             <div class="caption">
@@ -942,7 +861,7 @@
             </div>
           </div>
         </li>
-        <li data-category="research" class="selection">
+        <li data-category="research">
           <div class="record">
             <span class="discipline"><svg aria-hidden="true"><use href="#research"/></svg><span data-en="Research">研究</span></span>
             <div class="caption">
@@ -1025,13 +944,18 @@
                   <svg aria-hidden="true"><use href="#arrow"/></svg>
                 </a>
               </li>
+              <li>
+                <div>
+                  <span>JAPAN MENSA</span>
+                  <span data-en="Member">会員</span>
+                </div>
+              </li>
             </ul>
           </div>
           <p id="short-bio" hidden data-en="Koga Shimosaki won gold for Japan and placed 8th worldwide at the 2026 International Nuclear Science Olympiad in grade 11. He studies combinatorial game theory and the minimum feedback arc set problem. He is part of the seventh cohort of NII’s Experts in Information Science Program and the Mathematical Sciences Group of the N High School Group Research Club. He co-leads AIYSS.">霜崎洸我（しもさき こうが）。高校2年で国際原子力科学オリンピック2026金メダル（世界8位）。組合せゲーム理論とMinimum Feedback Arc Setを研究。国立情報学研究所「情報科学の達人プログラム」第7期生。N高グループ研究部 数理科学グループ所属。AIYSS共同代表。</p>
           <div class="share" hidden>
             <button type="button" data-copy="bio"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy bio">紹介文をコピー</span></button>
             <button type="button" data-copy="url"><svg aria-hidden="true"><use href="#link"/></svg><span data-en="Copy link">URLをコピー</span></button>
-            <button type="button" id="print"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M6 9V3h12v6m-12 9H2V9h20v9h-4M6 14h12v8H6zM16 12h2"/></svg><span data-en="Print / Save PDF">印刷・PDF保存</span></button>
             <span id="share-status" role="status"></span>
           </div>
           <div class="socials">
@@ -1050,7 +974,6 @@
           <details class="extra-bio">
             <summary data-en="Additional profile details">その他のプロフィール</summary>
             <dl class="facts">
-              <div><dt data-en="Membership">会員資格</dt><dd data-en="JAPAN MENSA member">JAPAN MENSA 会員</dd></div>
               <div data-nosnippet><dt>WAIS-Ⅳ</dt><dd data-en="Full Scale IQ 145 (99.9th percentile)">全検査IQ 145（99.9パーセンタイル）</dd></div>
             </dl>
           </details>
@@ -1072,21 +995,6 @@
         <a href="https://x.com/Shymohn" target="_blank" rel="noopener noreferrer">X / @Shymohn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
-    <section class="handout">
-      <div class="print-contact">
-        <div>
-          <h2 data-en="Contact">お問い合わせ</h2>
-          <p data-en="For interviews, talks and research collaborations">取材・講演・共同研究のご相談</p>
-          <a href="mailto:shymohn.contact@gmail.com">shymohn.contact@gmail.com</a>
-          <a href="https://shymohn99.github.io/portfolio/">shymohn99.github.io/portfolio/</a>
-        </div>
-        <a href="https://shymohn99.github.io/portfolio/" aria-label="Portfolio">
-            <svg lang="ja" viewBox="-4 -4 41 41" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0d1630" d="M0 0h7v1H0zM9 0h2v1H9zM13 0h1v1H13zM16 0h5v1H16zM23 0h1v1H23zM26 0h7v1H26zM0 1h1v1H0zM6 1h1v1H6zM13 1h3v1H13zM17 1h1v1H17zM26 1h1v1H26zM32 1h1v1H32zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h1v1H8zM10 2h1v1H10zM12 2h2v1H12zM15 2h1v1H15zM17 2h2v1H17zM20 2h2v1H20zM23 2h1v1H23zM26 2h1v1H26zM28 2h3v1H28zM32 2h1v1H32zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h1v1H8zM14 3h3v1H14zM20 3h1v1H20zM22 3h3v1H22zM26 3h1v1H26zM28 3h3v1H28zM32 3h1v1H32zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h3v1H8zM12 4h2v1H12zM15 4h1v1H15zM17 4h2v1H17zM23 4h1v1H23zM26 4h1v1H26zM28 4h3v1H28zM32 4h1v1H32zM0 5h1v1H0zM6 5h1v1H6zM8 5h2v1H8zM13 5h4v1H13zM18 5h1v1H18zM20 5h2v1H20zM26 5h1v1H26zM32 5h1v1H32zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26 6h7v1H26zM8 7h2v1H8zM11 7h2v1H11zM14 7h2v1H14zM18 7h1v1H18zM21 7h1v1H21zM0 8h1v1H0zM2 8h5v1H2zM10 8h8v1H10zM20 8h1v1H20zM22 8h3v1H22zM26 8h5v1H26zM1 9h5v1H1zM7 9h1v1H7zM9 9h1v1H9zM12 9h1v1H12zM14 9h1v1H14zM16 9h1v1H16zM19 9h3v1H19zM23 9h1v1H23zM26 9h2v1H26zM29 9h2v1H29zM32 9h1v1H32zM0 10h1v1H0zM2 10h2v1H2zM5 10h3v1H5zM11 10h1v1H11zM15 10h2v1H15zM18 10h1v1H18zM20 10h2v1H20zM25 10h2v1H25zM28 10h1v1H28zM30 10h2v1H30zM0 11h5v1H0zM8 11h1v1H8zM14 11h1v1H14zM16 11h1v1H16zM21 11h2v1H21zM25 11h2v1H25zM28 11h3v1H28zM32 11h1v1H32zM0 12h2v1H0zM6 12h1v1H6zM9 12h3v1H9zM18 12h2v1H18zM21 12h1v1H21zM23 12h1v1H23zM25 12h1v1H25zM28 12h2v1H28zM31 12h1v1H31zM4 13h2v1H4zM7 13h1v1H7zM11 13h6v1H11zM20 13h1v1H20zM23 13h2v1H23zM26 13h2v1H26zM29 13h1v1H29zM31 13h2v1H31zM0 14h1v1H0zM2 14h1v1H2zM4 14h3v1H4zM8 14h6v1H8zM19 14h1v1H19zM22 14h1v1H22zM25 14h2v1H25zM28 14h2v1H28zM31 14h1v1H31zM3 15h1v1H3zM5 15h1v1H5zM9 15h1v1H9zM16 15h1v1H16zM19 15h3v1H19zM23 15h1v1H23zM25 15h2v1H25zM28 15h3v1H28zM0 16h3v1H0zM6 16h1v1H6zM11 16h1v1H11zM13 16h2v1H13zM17 16h1v1H17zM19 16h1v1H19zM24 16h2v1H24zM27 16h2v1H27zM32 16h1v1H32zM4 17h1v1H4zM17 17h4v1H17zM22 17h2v1H22zM25 17h3v1H25zM29 17h2v1H29zM32 17h1v1H32zM0 18h1v1H0zM3 18h1v1H3zM6 18h3v1H6zM12 18h1v1H12zM14 18h4v1H14zM20 18h1v1H20zM22 18h1v1H22zM25 18h4v1H25zM30 18h2v1H30zM0 19h1v1H0zM3 19h1v1H3zM5 19h1v1H5zM11 19h4v1H11zM16 19h5v1H16zM24 19h1v1H24zM27 19h4v1H27zM0 20h2v1H0zM3 20h2v1H3zM6 20h3v1H6zM12 20h2v1H12zM16 20h1v1H16zM20 20h6v1H20zM27 20h3v1H27zM31 20h1v1H31zM0 21h1v1H0zM2 21h1v1H2zM8 21h1v1H8zM10 21h1v1H10zM12 21h1v1H12zM14 21h2v1H14zM18 21h1v1H18zM23 21h1v1H23zM26 21h2v1H26zM29 21h1v1H29zM32 21h1v1H32zM0 22h1v1H0zM3 22h2v1H3zM6 22h1v1H6zM8 22h5v1H8zM15 22h4v1H15zM20 22h2v1H20zM24 22h1v1H24zM28 22h1v1H28zM30 22h2v1H30zM0 23h1v1H0zM2 23h1v1H2zM7 23h1v1H7zM9 23h1v1H9zM15 23h1v1H15zM18 23h1v1H18zM21 23h3v1H21zM25 23h2v1H25zM28 23h3v1H28zM32 23h1v1H32zM0 24h1v1H0zM2 24h1v1H2zM4 24h5v1H4zM12 24h1v1H12zM15 24h1v1H15zM17 24h2v1H17zM23 24h6v1H23zM31 24h2v1H31zM8 25h2v1H8zM11 25h1v1H11zM13 25h1v1H13zM16 25h1v1H16zM18 25h7v1H18zM28 25h1v1H28zM30 25h3v1H30zM0 26h7v1H0zM12 26h1v1H12zM14 26h3v1H14zM18 26h1v1H18zM21 26h1v1H21zM23 26h2v1H23zM26 26h1v1H26zM28 26h1v1H28zM30 26h2v1H30zM0 27h1v1H0zM6 27h1v1H6zM8 27h1v1H8zM11 27h2v1H11zM15 27h1v1H15zM19 27h6v1H19zM28 27h3v1H28zM32 27h1v1H32zM0 28h1v1H0zM2 28h3v1H2zM6 28h1v1H6zM8 28h1v1H8zM13 28h2v1H13zM18 28h2v1H18zM21 28h1v1H21zM24 28h6v1H24zM0 29h1v1H0zM2 29h3v1H2zM6 29h1v1H6zM8 29h1v1H8zM10 29h1v1H10zM13 29h5v1H13zM20 29h1v1H20zM22 29h1v1H22zM24 29h2v1H24zM28 29h1v1H28zM32 29h1v1H32zM0 30h1v1H0zM2 30h3v1H2zM6 30h1v1H6zM8 30h1v1H8zM10 30h2v1H10zM14 30h1v1H14zM17 30h1v1H17zM19 30h1v1H19zM21 30h1v1H21zM26 30h2v1H26zM29 30h2v1H29zM0 31h1v1H0zM6 31h1v1H6zM16 31h1v1H16zM18 31h5v1H18zM28 31h3v1H28zM0 32h7v1H0zM8 32h1v1H8zM11 32h4v1H11zM17 32h1v1H17zM19 32h1v1H19zM23 32h3v1H23zM27 32h1v1H27zM31 32h1v1H31z"/></svg>
-            <svg lang="en" viewBox="-4 -4 41 41" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0d1630" d="M0 0h7v1H0zM8 0h1v1H8zM10 0h1v1H10zM14 0h5v1H14zM23 0h1v1H23zM26 0h7v1H26zM0 1h1v1H0zM6 1h1v1H6zM9 1h2v1H9zM17 1h1v1H17zM19 1h2v1H19zM22 1h1v1H22zM26 1h1v1H26zM32 1h1v1H32zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM9 2h1v1H9zM11 2h1v1H11zM13 2h1v1H13zM15 2h2v1H15zM20 2h2v1H20zM24 2h1v1H24zM26 2h1v1H26zM28 2h3v1H28zM32 2h1v1H32zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h1v1H8zM10 3h3v1H10zM14 3h2v1H14zM17 3h2v1H17zM20 3h1v1H20zM26 3h1v1H26zM28 3h3v1H28zM32 3h1v1H32zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h1v1H8zM10 4h3v1H10zM14 4h1v1H14zM17 4h5v1H17zM23 4h1v1H23zM26 4h1v1H26zM28 4h3v1H28zM32 4h1v1H32zM0 5h1v1H0zM6 5h1v1H6zM8 5h1v1H8zM11 5h2v1H11zM16 5h1v1H16zM18 5h2v1H18zM26 5h1v1H26zM32 5h1v1H32zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26 6h7v1H26zM8 7h3v1H8zM14 7h4v1H14zM21 7h4v1H21zM0 8h1v1H0zM4 8h1v1H4zM6 8h7v1H6zM16 8h2v1H16zM19 8h1v1H19zM21 8h9v1H21zM32 8h1v1H32zM0 9h1v1H0zM5 9h1v1H5zM8 9h2v1H8zM12 9h2v1H12zM15 9h2v1H15zM21 9h1v1H21zM23 9h1v1H23zM25 9h1v1H25zM29 9h3v1H29zM0 10h4v1H0zM5 10h3v1H5zM9 10h2v1H9zM12 10h1v1H12zM15 10h1v1H15zM17 10h1v1H17zM20 10h1v1H20zM23 10h4v1H23zM29 10h1v1H29zM31 10h1v1H31zM0 11h4v1H0zM8 11h1v1H8zM10 11h3v1H10zM14 11h1v1H14zM17 11h2v1H17zM21 11h6v1H21zM32 11h1v1H32zM0 12h3v1H0zM4 12h4v1H4zM9 12h3v1H9zM13 12h3v1H13zM18 12h1v1H18zM20 12h1v1H20zM23 12h1v1H23zM26 12h4v1H26zM32 12h1v1H32zM4 13h2v1H4zM9 13h3v1H9zM16 13h1v1H16zM19 13h1v1H19zM21 13h1v1H21zM23 13h3v1H23zM29 13h1v1H29zM3 14h1v1H3zM6 14h1v1H6zM9 14h1v1H9zM11 14h3v1H11zM16 14h4v1H16zM23 14h4v1H23zM30 14h2v1H30zM0 15h1v1H0zM2 15h3v1H2zM9 15h2v1H9zM12 15h1v1H12zM17 15h6v1H17zM24 15h3v1H24zM0 16h1v1H0zM3 16h1v1H3zM6 16h4v1H6zM15 16h1v1H15zM17 16h1v1H17zM20 16h2v1H20zM24 16h1v1H24zM26 16h1v1H26zM28 16h1v1H28zM31 16h1v1H31zM0 17h4v1H0zM7 17h2v1H7zM13 17h3v1H13zM17 17h2v1H17zM21 17h3v1H21zM29 17h3v1H29zM3 18h6v1H3zM10 18h2v1H10zM15 18h1v1H15zM18 18h1v1H18zM20 18h1v1H20zM23 18h5v1H23zM29 18h1v1H29zM31 18h1v1H31zM0 19h1v1H0zM3 19h3v1H3zM10 19h1v1H10zM13 19h2v1H13zM19 19h2v1H19zM22 19h2v1H22zM27 19h1v1H27zM0 20h1v1H0zM2 20h1v1H2zM4 20h3v1H4zM8 20h2v1H8zM12 20h1v1H12zM15 20h2v1H15zM19 20h1v1H19zM22 20h3v1H22zM26 20h1v1H26zM28 20h2v1H28zM32 20h1v1H32zM0 21h3v1H0zM5 21h1v1H5zM7 21h1v1H7zM9 21h2v1H9zM13 21h1v1H13zM18 21h4v1H18zM23 21h1v1H23zM25 21h1v1H25zM29 21h1v1H29zM31 21h1v1H31zM5 22h2v1H5zM8 22h2v1H8zM11 22h2v1H11zM15 22h1v1H15zM20 22h4v1H20zM29 22h1v1H29zM31 22h1v1H31zM4 23h2v1H4zM7 23h4v1H7zM12 23h1v1H12zM15 23h3v1H15zM21 23h1v1H21zM24 23h3v1H24zM32 23h1v1H32zM0 24h2v1H0zM3 24h4v1H3zM9 24h1v1H9zM12 24h3v1H12zM17 24h5v1H17zM23 24h6v1H23zM8 25h1v1H8zM11 25h1v1H11zM13 25h4v1H13zM18 25h1v1H18zM22 25h3v1H22zM28 25h1v1H28zM30 25h1v1H30zM0 26h7v1H0zM8 26h4v1H8zM13 26h3v1H13zM17 26h1v1H17zM21 26h2v1H21zM24 26h1v1H24zM26 26h1v1H26zM28 26h2v1H28zM31 26h1v1H31zM0 27h1v1H0zM6 27h1v1H6zM9 27h1v1H9zM13 27h1v1H13zM15 27h7v1H15zM24 27h1v1H24zM28 27h1v1H28zM32 27h1v1H32zM0 28h1v1H0zM2 28h3v1H2zM6 28h1v1H6zM8 28h2v1H8zM12 28h1v1H12zM15 28h1v1H15zM18 28h1v1H18zM20 28h1v1H20zM24 28h6v1H24zM31 28h2v1H31zM0 29h1v1H0zM2 29h3v1H2zM6 29h1v1H6zM9 29h4v1H9zM14 29h1v1H14zM16 29h2v1H16zM19 29h1v1H19zM21 29h2v1H21zM24 29h1v1H24zM26 29h3v1H26zM31 29h1v1H31zM0 30h1v1H0zM2 30h3v1H2zM6 30h1v1H6zM11 30h1v1H11zM14 30h1v1H14zM16 30h1v1H16zM18 30h2v1H18zM21 30h4v1H21zM26 30h3v1H26zM0 31h1v1H0zM6 31h1v1H6zM10 31h1v1H10zM17 31h1v1H17zM19 31h3v1H19zM23 31h2v1H23zM0 32h7v1H0zM8 32h2v1H8zM11 32h2v1H11zM15 32h1v1H15zM17 32h1v1H17zM20 32h2v1H20zM23 32h2v1H23zM26 32h1v1H26zM32 32h1v1H32z"/></svg>
-          </a>
-      </div>
-    </section>
-
   </main>
   <footer class="wrap">
     <span>© 2027 Shymohn</span>
@@ -1151,9 +1059,6 @@
 
     function setLanguage(lang) {
       root.lang = lang;
-      for (const link of document.querySelectorAll('.print-contact a[href^="https://shymohn99.github.io/portfolio/"]')) {
-        link.search = '?lang=' + lang;
-      }
       document.querySelector('#press').href = lang === 'en'
         ? 'https://www.jaif.or.jp/en/news/7972'
         : 'https://www.jaif.or.jp/journal/japan/35034.html';
@@ -1222,11 +1127,7 @@
 
     nav.addEventListener('click', () => setMenu(false));
     header.classList.add('interactive');
-    // In the handout, the INSO result appears only in the header.
-    const sources = document.querySelector('.coverage');
-    const award = sources.parentElement;
-    window.addEventListener('beforeprint', () => document.querySelector('.intro').append(sources));
-    window.addEventListener('afterprint', () => award.append(sources));
+
     // The bio is intentionally limited to the public introduction.
     const share = document.querySelector('.share');
     const status = document.querySelector('#share-status');
@@ -1237,7 +1138,6 @@
       status.textContent = emailStatus.textContent = '';
     }
     share.hidden = false;
-    document.querySelector('#print').addEventListener('click', () => window.print());
     document.querySelectorAll('[data-copy]').forEach(button => {
       button.hidden = false;
       button.addEventListener('click', async () => {

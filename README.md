@@ -2,7 +2,7 @@
 
 [日本語](https://shymohn99.github.io/portfolio/?lang=ja) · [English](https://shymohn99.github.io/portfolio/?lang=en)
 
-[研究・活動](https://shymohn99.github.io/portfolio/#works) · [受賞・実績](https://shymohn99.github.io/portfolio/#achievements) · [プロフィール](https://shymohn99.github.io/portfolio/#profile) · [お問い合わせ](https://shymohn99.github.io/portfolio/#contact)
+[研究](https://shymohn99.github.io/portfolio/#works) · [受賞・実績](https://shymohn99.github.io/portfolio/#achievements) · [プロフィール](https://shymohn99.github.io/portfolio/#profile) · [お問い合わせ](https://shymohn99.github.io/portfolio/#contact)
 
 プロフィールの「印刷・PDF保存」から、表示中の言語でA4一枚の紹介資料を作れます。
 

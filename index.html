@@ -369,18 +369,40 @@
     html:lang(en) h2 small { display: none; }
     .text-link { gap: .7em; color: var(--accent); }
     .topics { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); }
-    .topic { padding: clamp(22px,2.2vw,36px) 3vw clamp(22px,2.2vw,36px) 0; }
+    .topic { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(22px,2.2vw,36px) 3vw clamp(22px,2.2vw,36px) 0; }
     .topic + .topic { border-left: 1px solid var(--line); padding-inline: 3vw 0; }
     .topic h3 { font-size: clamp(22px,1.94vw,32px); font-weight: 680; line-height: 1.35; }
     .topic [lang="en"], html:lang(en) .topic h3 { letter-spacing: -.03em; }
     .topic p, .bio p, .facts, .contact p {
       font-size: clamp(15px,1.13vw,18px); font-weight: 450; color: var(--body); line-height: 1.8;
     }
-    .topic p { margin-top: .65em; text-wrap: balance; }
-    .affiliations { display: grid; justify-items: start; gap: 8px; }
-    .affiliations a { display: inline-flex; gap: .55em; align-items: center; min-height: 36px; font-weight: 600; }
-    .affiliations svg { color: var(--accent); width: .9em; }
+    html:lang(ja) .topic p span { display: inline-block; }
+    .topic p { flex: 1; margin: .55em 0 .3em; text-wrap: balance; }
+    .reference {
+      display: inline-flex; align-items: center; gap: .4em; min-height: 32px;
+      color: var(--accent); font-size: clamp(13px,1vw,15px); font-weight: 600;
+    }
+    .reference span:first-child { color: var(--quiet); font-weight: 500; margin-right: .35em; }
+    .reference svg, .affiliations svg { width: .88em; height: .88em; color: var(--accent); }
+    .reference:hover span:nth-child(2), .affiliations a:hover > span:first-child {
+      text-decoration: underline; text-underline-offset: .25em;
+    }
+    #roles-title { font-size: 14px; font-weight: 600; color: var(--quiet); margin-bottom: .3em; }
+    .affiliations { display: grid; gap: 2px; }
+    .affiliations a {
+      display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+      gap: .8em; min-height: 42px; padding-block: .45em; font-size: clamp(14px,1.08vw,17px);
+      line-height: 1.6; font-weight: 620; border-bottom: 1px solid var(--line);
+    }
+    .affiliations a > span:first-child { text-wrap: balance; }
+    .affiliations a > span:first-child > span { display: inline-block; }
+    .affiliations a > span:nth-child(2) { color: var(--body); font-size: .94em; font-weight: 500; }
     .affiliations a:hover { color: var(--accent); }
+    @media screen and (max-width: 600px), screen and (min-width: 761px) and (max-width: 1120px) {
+      html:lang(en) .affiliations a { grid-template-columns: 1fr auto; gap: 3px 12px; padding-block: .65em; }
+      html:lang(en) .affiliations a > span:nth-child(2) { grid-column: 1; color: var(--quiet); }
+      html:lang(en) .affiliations svg { grid-column: 2; grid-row: 1 / 3; }
+    }
     .extra-bio summary {
       display: flex; align-items: center; justify-content: space-between; gap: 18px;
       list-style: none; color: var(--body); cursor: pointer; min-height: 56px;
@@ -472,7 +494,7 @@
     @media screen and (min-width: 981px) and (max-height: 820px) {
       #works { padding-top: 36px; }
       #works h2 { margin-bottom: 20px; }
-      .topic { padding-block: 18px; }
+      .topic { padding-block: 14px; }
     }
     @media (max-width: 1170px) {
       :root { --gutter: 4.6vw; }
@@ -538,9 +560,10 @@
       html:lang(en) .visual { top: 35px; width: min(33vw,200px); }
       .art { left: 50%; width: 100%; }
       .topics { grid-template-columns: 1fr; }
-      .topic { padding: 21px 0; }
+      .topic { padding: 16px 0 11px; }
       .topic + .topic { padding-inline: 0; border: none; border-top: 1px solid var(--line); }
-      .topic p { margin-top: .42em; }
+      .topic p { margin: .38em 0 .15em; line-height: 1.65; }
+      .reference { font-size: 12px; min-height: 34px; }
       .topic h3 { font-size: clamp(20px,5vw,25px); }
       .inso .record { row-gap: 9px; }
       .coverage { gap: 0 18px; }
@@ -590,7 +613,7 @@
     }
 
     .handout { display: none; }
-    @page { size: A4; margin: 14mm 16mm; }
+    @page { size: A4; margin: 12mm 16mm; }
     @media print {
       :root, :root[data-theme="dark"] {
         color-scheme: light;
@@ -606,7 +629,8 @@
         background: white;
         print-color-adjust: exact;
       }
-      header.masthead, #profile, #contact, footer.wrap, .hero-links, .hero::before,
+      header.masthead, #contact, footer.wrap, .hero-links, .hero::before,
+      #profile-title, .bio > :not(.roles), .profile-fields, .records .selection,
       .filters, .discipline, .toolbar small, #works h2 small, .records .inso { display: none; }
       .wrap { width: 100%; }
       .stage { grid-template-columns: 60% 40%; }
@@ -618,7 +642,7 @@
       html:lang(en) h1 [lang="en"] { font-size: 30pt; }
       html:lang(en) h1 [lang="ja"] { font-size: 12pt; }
       .visual, html:lang(en) .visual { position: relative; inset: auto; width: auto; height: auto; min-height: 0; margin: 0; aspect-ratio: auto; }
-      .art { width: 90%; top: 50%; left: 50%; }
+      .art { width: 87%; top: 50%; left: 50%; }
       :root[data-theme="dark"] .art, :root[data-theme="dark"] .still { filter: none; mix-blend-mode: multiply; }
       .medal { gap: 3mm; }
       .prize { width: 14mm; }
@@ -626,21 +650,34 @@
       .placing { margin-top: 1mm; gap: 1mm 3mm; }
       .placing strong { font-size: 13pt; }
       .placing span { font-size: 9pt; }
-      .chapter { padding-top: 4mm; }
+      .chapter { padding-top: 3.1mm; }
       h2 { font-size: 15pt; }
-      .toolbar, #works h2 { margin: 0 0 2.6mm; }
-      .intro { padding: 3mm 0 4mm; }
+      .toolbar, #works h2 { margin: 0 0 2mm; }
+      .intro { padding: 2mm 0 2.5mm; }
       .coverage { margin-top: 2mm; gap: 0 4mm; }
       .coverage .text-link { font-size: 8pt; min-height: 0; }
       .coverage svg { display: none; }
       .topics { grid-template-columns: 1fr 1fr; }
-      .topic { padding: 3mm 3mm 3mm 0; }
+      .topic { padding: 2.2mm 3mm 2.2mm 0; }
       .topic + .topic { padding-inline: 4mm 0; border: none; border-left: 1px solid var(--line); }
       .topic h3 { font-size: 11pt; color: var(--accent); }
       .topic p, .handout p { font-size: 9.5pt; line-height: 1.5; }
       .topic p { margin: 1.2mm 0 0; }
-      .records li:not(.inso) { display: block !important; }
-      .record { grid-template-columns: 1.32fr 1fr; gap: 3mm; padding: 1.9mm 0; align-items: center; }
+
+      .reference { margin-top: 1.3mm; min-height: 0; font-size: 8pt; }
+      .reference svg, .affiliations svg { display: none; }
+      /* Selections listed as affiliations below appear only once in the handout. */
+      .records li:not(.inso, .selection) { display: block !important; }
+      .profile-sheet { display: block; }
+      #roles-title { color: var(--ink); font-size: 14pt; margin: 0 0 2mm; }
+      .affiliations { gap: 0; border-top: 1px solid var(--line); }
+      .affiliations a {
+        grid-template-columns: 1fr auto; min-height: 0; padding: 1.3mm 0;
+        line-height: 1.35; font-size: 9.5pt; border: 0;
+      }
+      .affiliations li + li { border-top: 1px solid var(--line); }
+      .affiliations a > span:nth-child(2) { font-size: 9.5pt; }
+      .record { grid-template-columns: 1.32fr 1fr; gap: 3mm; padding: 1.5mm 0; align-items: center; }
       .record .caption { grid-column: 1; }
       .record h3, .results { font-size: 9.5pt; line-height: 1.35; }
       .record p { font-size: 8pt; line-height: 1.3; margin: .4mm 0 0; }
@@ -648,11 +685,10 @@
       .seasons { align-items: flex-end; font-size: 8.6pt; }
       .handout { display: block; }
       .print-contact h2 { font-size: 14pt; }
-      .print-contact { display: flex; margin-top: 3.5mm; border-top: 1.2pt solid var(--ink); padding-top: 3mm; align-items: center; justify-content: space-between; }
+      .print-contact { display: flex; margin-top: 2mm; border-top: 1.2pt solid var(--ink); padding-top: 2mm; break-inside: avoid; align-items: center; justify-content: space-between; }
       .print-contact h2 { margin: 0 0 2mm; }
       .print-contact a { display: block; font-size: 10pt; color: var(--accent); font-weight: 650; margin-top: 1mm; }
       .print-contact svg { width: 28mm; height: 28mm; }
-      .print-contact .role-link { font-weight: 530; color: var(--body); font-size: 9.3pt; }
       html:lang(ja) .print-contact [lang="en"], html:lang(en) .print-contact [lang="ja"] { display: none; }
     }
 
@@ -799,11 +835,21 @@
       <div class="topics">
         <article class="topic">
           <h3 data-en="Combinatorial Game Theory">組合せゲーム理論</h3>
-          <p data-en="From which positions can a player force a win?">どの局面からなら、必ず勝てるか。</p>
+          <p><span data-en="The study of positions and winning strategies ">偶然や隠れた情報がないゲームの</span><span data-en="in games with no chance or hidden information.">構造や必勝法を数学的に解析する分野。</span></p>
+          <a class="reference" href="https://www.gifu-u.ac.jp/about/publication/book/book30.html" target="_blank" rel="noopener noreferrer">
+            <span data-en="Reference">参考</span>
+            <span data-en="Gifu University">岐阜大学</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </article>
         <article class="topic">
           <h3 lang="en">Minimum Feedback Arc Set</h3>
-          <p data-en="What is the smallest set of edges that breaks every directed cycle?">有向グラフから最低何本の辺を除けば、循環がなくなるか。</p>
+          <p><span data-en="Finding the fewest edges to remove from ">有向グラフのすべての閉路を断つ</span><span data-en="a directed graph to eliminate all cycles.">最小の辺集合を求める最適化問題。</span></p>
+          <a class="reference" href="https://www.csc.kth.se/~viggo/wwwcompendium/node20.html" target="_blank" rel="noopener noreferrer">
+            <span data-en="Reference">参考</span>
+            <span data-en="KTH Royal Institute of Technology">スウェーデン王立工科大学（KTH）</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </article>
       </div>
     </section>
@@ -845,11 +891,11 @@
             </div>
           </div>
         </li>
-        <li data-category="research">
+        <li data-category="research" class="selection">
           <div class="record">
             <span class="discipline"><svg aria-hidden="true"><use href="#research"/></svg><span data-en="Research">研究</span></span>
             <div class="caption">
-              <h3 data-en="Experts in Information Science Program">情報科学の達人</h3>
+              <h3 data-en="Experts in Information Science Program">情報科学の達人プログラム</h3>
               <p data-en="National Institute of Informatics · 7th cohort">国立情報学研究所　第7期生</p>
             </div>
             <div class="results">
@@ -896,12 +942,12 @@
             </div>
           </div>
         </li>
-        <li data-category="research">
+        <li data-category="research" class="selection">
           <div class="record">
             <span class="discipline"><svg aria-hidden="true"><use href="#research"/></svg><span data-en="Research">研究</span></span>
             <div class="caption">
-              <h3 data-en="N High School Research Club">N高研究部</h3>
-              <p data-en="Mathematical sciences">数理科学グループ</p>
+              <h3 data-en="N High School Group Research Club">N高グループ研究部</h3>
+              <p data-en="Mathematical Sciences Group">数理科学グループ</p>
             </div>
             <div class="results">
               <span data-en="Selected">採択</span>
@@ -955,11 +1001,33 @@
         <div class="bio">
           <h3 data-en="Koga Shimosaki">霜崎 洸我</h3>
           <p class="alias" data-en="霜崎 洸我　/　@Shymohn">しもさき こうが　/　@Shymohn</p>
-          <div class="affiliations">
-            <a href="https://aiyss.org/" target="_blank" rel="noopener noreferrer"><span data-en="AIYSS Co-Representative">AIYSS 共同代表</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://www.nnn.ed.jp/attractiveness/extracurricular/club/kenkyubu/blog/uah9tjkb1/" target="_blank" rel="noopener noreferrer"><span data-en="N High School Research Club · Mathematical Sciences">N高研究部 数理科学グループ</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="roles">
+            <h4 id="roles-title" data-en="Affiliations and roles">所属・役職</h4>
+            <ul class="affiliations" aria-labelledby="roles-title">
+              <li>
+                <a href="https://www.nii.ac.jp/tatsujin/information/notice/20260812-2/" target="_blank" rel="noopener noreferrer">
+                  <span><span data-en="NII">国立情報学研究所</span> <span data-en="Experts in Information Science Program">情報科学の達人プログラム</span></span>
+                  <span data-en="7th cohort">第7期生</span>
+                  <svg aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.nnn.ed.jp/attractiveness/extracurricular/club/kenkyubu/blog/uah9tjkb1/" target="_blank" rel="noopener noreferrer">
+                  <span data-en="N High School Group Research Club">N高グループ研究部</span>
+                  <span data-en="Mathematical Sciences Group">数理科学グループ</span>
+                  <svg aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://aiyss.org/" target="_blank" rel="noopener noreferrer">
+                  <span data-en="AIYSS">青少年科学者社会接続推進協会（AIYSS）</span>
+                  <span data-en="Co-Representative">共同代表</span>
+                  <svg aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+              </li>
+            </ul>
           </div>
-          <p id="short-bio" hidden data-en="Koga Shimosaki won gold for Japan, placing 8th worldwide at the 2026 International Nuclear Science Olympiad in grade 11. He studies combinatorial game theory and the minimum feedback arc set problem and co-leads AIYSS.">霜崎洸我（しもさき こうが）。高校2年で国際原子力科学オリンピック2026に日本代表として出場し、金メダルを獲得（世界8位）。組合せゲーム理論とMinimum Feedback Arc Setを研究。AIYSS共同代表。</p>
+          <p id="short-bio" hidden data-en="Koga Shimosaki won gold for Japan and placed 8th worldwide at the 2026 International Nuclear Science Olympiad in grade 11. He studies combinatorial game theory and the minimum feedback arc set problem. He is part of the seventh cohort of NII’s Experts in Information Science Program and the Mathematical Sciences Group of the N High School Group Research Club. He co-leads AIYSS.">霜崎洸我（しもさき こうが）。高校2年で国際原子力科学オリンピック2026金メダル（世界8位）。組合せゲーム理論とMinimum Feedback Arc Setを研究。国立情報学研究所「情報科学の達人プログラム」第7期生。N高グループ研究部 数理科学グループ所属。AIYSS共同代表。</p>
           <div class="share" hidden>
             <button type="button" data-copy="bio"><svg aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy bio">紹介文をコピー</span></button>
             <button type="button" data-copy="url"><svg aria-hidden="true"><use href="#link"/></svg><span data-en="Copy link">URLをコピー</span></button>
@@ -982,7 +1050,7 @@
           <details class="extra-bio">
             <summary data-en="Additional profile details">その他のプロフィール</summary>
             <dl class="facts">
-              <div><dt data-en="Membership">所属</dt><dd data-en="JAPAN MENSA member">JAPAN MENSA 会員</dd></div>
+              <div><dt data-en="Membership">会員資格</dt><dd data-en="JAPAN MENSA member">JAPAN MENSA 会員</dd></div>
               <div data-nosnippet><dt>WAIS-Ⅳ</dt><dd data-en="Full Scale IQ 145 (99.9th percentile)">全検査IQ 145（99.9パーセンタイル）</dd></div>
             </dl>
           </details>
@@ -1008,7 +1076,7 @@
       <div class="print-contact">
         <div>
           <h2 data-en="Contact">お問い合わせ</h2>
-          <a class="role-link" href="https://aiyss.org/" data-en="AIYSS Co-Representative">青少年科学者社会接続推進協会（AIYSS）共同代表</a>
+          <p data-en="For interviews, talks and research collaborations">取材・講演・共同研究のご相談</p>
           <a href="mailto:shymohn.contact@gmail.com">shymohn.contact@gmail.com</a>
           <a href="https://shymohn99.github.io/portfolio/">shymohn99.github.io/portfolio/</a>
         </div>
